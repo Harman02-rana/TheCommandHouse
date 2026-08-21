@@ -1,19 +1,20 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import { BRAND } from "../data/products";
 
 export default function AuthPage() {
   const location = useLocation();
   const navigate = useNavigate();
-  const { login, register } = useAuth();
+  const { login, register, sendPasswordReset } = useAuth();
 
   const [tab, setTab] = useState(
     location.pathname === "/signup" ? "signup" : "signin"
   );
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const [forgotNote, setForgotNote] = useState(false);
+  const [forgotMode, setForgotMode] = useState(false);
+  const [resetEmail, setResetEmail] = useState("");
+  const [resetSent, setResetSent] = useState(false);
   const [confirmationNote, setConfirmationNote] = useState(false);
 
   const [signinForm, setSigninForm] = useState({ email: "", password: "" });
@@ -29,7 +30,23 @@ export default function AuthPage() {
     setTab(next);
     setError("");
     setConfirmationNote(false);
+    setForgotMode(false);
+    setResetSent(false);
     navigate(next === "signin" ? "/login" : "/signup", { replace: true });
+  };
+
+  const handleForgotSubmit = async (e) => {
+    e.preventDefault();
+    setError("");
+    setSubmitting(true);
+    try {
+      await sendPasswordReset(resetEmail);
+      setResetSent(true);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleSignin = async (e) => {
@@ -89,60 +106,93 @@ export default function AuthPage() {
         </div>
 
         {tab === "signin" ? (
-          <>
-            <h1>Sign in to your account</h1>
-            <form onSubmit={handleSignin} className="auth-form">
-              <input
-                type="email"
-                placeholder="Email"
-                value={signinForm.email}
-                onChange={(e) =>
-                  setSigninForm((f) => ({ ...f, email: e.target.value }))
-                }
-                required
-              />
-              <input
-                type="password"
-                placeholder="Password"
-                value={signinForm.password}
-                onChange={(e) =>
-                  setSigninForm((f) => ({ ...f, password: e.target.value }))
-                }
-                required
-              />
-              {error && <p className="auth-error">{error}</p>}
-              <button type="submit" className="btn-primary auth-submit" disabled={submitting}>
-                {submitting ? "Signing in..." : "Log In"}
-              </button>
+          forgotMode ? (
+            <>
+              <h1>Reset your password</h1>
+              {resetSent ? (
+                <p className="auth-note">
+                  If an account exists for <strong>{resetEmail}</strong>,
+                  we've sent a password reset link — check your inbox (and
+                  spam folder) and follow the link to set a new password.
+                </p>
+              ) : (
+                <form onSubmit={handleForgotSubmit} className="auth-form">
+                  <input
+                    type="email"
+                    placeholder="Email"
+                    value={resetEmail}
+                    onChange={(e) => setResetEmail(e.target.value)}
+                    required
+                  />
+                  {error && <p className="auth-error">{error}</p>}
+                  <button
+                    type="submit"
+                    className="btn-primary auth-submit"
+                    disabled={submitting}
+                  >
+                    {submitting ? "Sending..." : "Send Reset Link"}
+                  </button>
+                </form>
+              )}
               <div className="auth-row">
-                <label className="auth-checkbox">
-                  <input type="checkbox" /> Remember me
-                </label>
                 <button
                   type="button"
                   className="auth-link"
-                  onClick={() => setForgotNote(true)}
+                  onClick={() => {
+                    setForgotMode(false);
+                    setResetSent(false);
+                    setError("");
+                  }}
                 >
-                  Forgot Password?
+                  &larr; Back to Sign in
                 </button>
               </div>
-              {forgotNote && (
-                <p className="auth-note">
-                  Password reset isn't set up yet — message us on{" "}
-                  <a
-                    href={`https://wa.me/${BRAND.whatsapp}?text=${encodeURIComponent(
-                      "Hi! I forgot my password for my account on The Command House website."
-                    )}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
+            </>
+          ) : (
+            <>
+              <h1>Sign in to your account</h1>
+              <form onSubmit={handleSignin} className="auth-form">
+                <input
+                  type="email"
+                  placeholder="Email"
+                  value={signinForm.email}
+                  onChange={(e) =>
+                    setSigninForm((f) => ({ ...f, email: e.target.value }))
+                  }
+                  required
+                />
+                <input
+                  type="password"
+                  placeholder="Password"
+                  value={signinForm.password}
+                  onChange={(e) =>
+                    setSigninForm((f) => ({ ...f, password: e.target.value }))
+                  }
+                  required
+                />
+                {error && <p className="auth-error">{error}</p>}
+                <button type="submit" className="btn-primary auth-submit" disabled={submitting}>
+                  {submitting ? "Signing in..." : "Log In"}
+                </button>
+                <div className="auth-row">
+                  <label className="auth-checkbox">
+                    <input type="checkbox" /> Remember me
+                  </label>
+                  <button
+                    type="button"
+                    className="auth-link"
+                    onClick={() => {
+                      setForgotMode(true);
+                      setResetEmail(signinForm.email);
+                      setError("");
+                    }}
                   >
-                    WhatsApp
-                  </a>{" "}
-                  and we'll help you out.
-                </p>
-              )}
-            </form>
-          </>
+                    Forgot Password?
+                  </button>
+                </div>
+              </form>
+            </>
+          )
         ) : (
           <>
             <h1>Create an account</h1>
