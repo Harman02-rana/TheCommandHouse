@@ -1,0 +1,12 @@
+[build]
+  base = "command-house"
+  command = "npm run build"
+  publish = "command-house/dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
