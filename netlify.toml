@@ -1,7 +1,7 @@
 [build]
   base = "command-house"
   command = "npm run build"
-  publish = "command-house/dist"
+  publish = "dist"
 
 [build.environment]
   NODE_VERSION = "20"
