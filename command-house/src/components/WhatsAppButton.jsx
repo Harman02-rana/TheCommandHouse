@@ -1,4 +1,5 @@
 import { BRAND } from "../data/products";
+import WhatsAppIcon from "./WhatsAppIcon";
 
 export function waLink(message) {
   const text = encodeURIComponent(message);
@@ -27,7 +28,7 @@ export function FloatingWhatsApp() {
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"
     >
-      💬
+      <WhatsAppIcon size={28} />
     </a>
   );
 }

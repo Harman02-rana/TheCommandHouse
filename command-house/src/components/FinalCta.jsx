@@ -1,4 +1,5 @@
 import { waLink } from "./WhatsAppButton";
+import WhatsAppIcon from "./WhatsAppIcon";
 
 export default function FinalCta() {
   return (
@@ -12,7 +13,7 @@ export default function FinalCta() {
         target="_blank"
         rel="noopener noreferrer"
       >
-        <span className="cta-wa-icon" aria-hidden="true">💬</span>
+        <WhatsAppIcon size={16} className="cta-wa-icon" />
         Chat with Us on WhatsApp
         <span aria-hidden="true">&rarr;</span>
       </a>
