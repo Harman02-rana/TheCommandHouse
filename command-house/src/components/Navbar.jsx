@@ -1,69 +1,56 @@
 import { useState } from "react";
-import { NavLink, Link, useNavigate } from "react-router-dom";
+import { NavLink, Link } from "react-router-dom";
 import { categories, BRAND } from "../data/products";
-import SearchBar from "./SearchBar";
-import { useAuth } from "../context/AuthContext";
 
-function AuthLinks({ onNavigate }) {
-  const { user, loading, logout } = useAuth();
-  const navigate = useNavigate();
-
-  if (loading) return null;
-
-  if (user) {
-    return (
-      <div className="navbar-auth-user">
-        <span className="navbar-auth-hello">Hi, {user.fullName || user.email}</span>
-        <button
-          type="button"
-          className="navbar-auth-logout"
-          onClick={async () => {
-            await logout();
-            onNavigate?.();
-            navigate("/");
-          }}
-        >
-          Logout
-        </button>
-      </div>
-    );
-  }
-
-  return (
-    <>
-      <NavLink to="/login" onClick={onNavigate}>
-        Login
-      </NavLink>
-      <NavLink to="/signup" className="navbar-signup" onClick={onNavigate}>
-        Sign Up
-      </NavLink>
-    </>
-  );
-}
+// Suggested subcategory labels for the header dropdowns.
+// UI-only — not tied to a data model yet, so each still routes to its category page.
+const SUBCATEGORIES = {
+  ncc: ["NCC Uniforms", "NCC Accessories", "NCC Customised Items"],
+  formals: ["Formal Shirts", "Formal Trousers", "Blazers", "Formal Accessories"],
+  "sports-kit": ["Tracksuits", "Sports T-Shirts", "Shorts", "Sports Accessories"],
+};
 
 export default function Navbar() {
-  const [open, setOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [expanded, setExpanded] = useState(null);
+
+  const closeMobile = () => {
+    setMobileOpen(false);
+    setExpanded(null);
+  };
 
   return (
     <header className="navbar">
-      <div className="navbar-top">
-        <Link to="/" className="brand" onClick={() => setOpen(false)}>
-          <span className="brand-mark">🏠</span>
+      <div className="navbar-inner">
+        <Link to="/" className="brand" onClick={closeMobile}>
+          <img src="/CH.jpeg" alt="The Command House" className="brand-mark" />
           <span className="brand-name">{BRAND.name}</span>
         </Link>
 
-        <div className="navbar-search navbar-search-desktop">
-          <SearchBar />
-        </div>
-
-        <div className="navbar-auth navbar-auth-desktop">
-          <AuthLinks />
-        </div>
+        <nav className="nav-primary" aria-label="Primary">
+          {categories.map((c) => (
+            <div className="nav-item" key={c.id}>
+              <NavLink to={`/category/${c.id}`} className="nav-link">
+                {c.name}
+                <span className="nav-chevron" aria-hidden="true">&#9662;</span>
+              </NavLink>
+              <div className="nav-dropdown">
+                {(SUBCATEGORIES[c.id] || []).map((sub) => (
+                  <Link key={sub} to={`/category/${c.id}`} className="nav-dropdown-link">
+                    {sub}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          ))}
+        </nav>
 
         <button
+          type="button"
           className="nav-toggle"
           aria-label="Toggle menu"
-          onClick={() => setOpen((o) => !o)}
+          aria-expanded={mobileOpen}
+          onClick={() => setMobileOpen((o) => !o)}
         >
           <span />
           <span />
@@ -71,26 +58,31 @@ export default function Navbar() {
         </button>
       </div>
 
-      <nav className={`nav-links ${open ? "open" : ""}`}>
-        <NavLink to="/" end onClick={() => setOpen(false)}>
-          Home
-        </NavLink>
+      <nav className={`nav-mobile ${mobileOpen ? "open" : ""}`} aria-label="Mobile">
         {categories.map((c) => (
-          <NavLink
-            key={c.id}
-            to={`/category/${c.id}`}
-            onClick={() => setOpen(false)}
-          >
-            {c.name}
-          </NavLink>
+          <div className="nav-mobile-item" key={c.id}>
+            <div className="nav-mobile-row">
+              <Link to={`/category/${c.id}`} className="nav-mobile-link" onClick={closeMobile}>
+                {c.name}
+              </Link>
+              <button
+                type="button"
+                className={`nav-mobile-expand ${expanded === c.id ? "open" : ""}`}
+                aria-label={`Toggle ${c.name} subcategories`}
+                onClick={() => setExpanded((cur) => (cur === c.id ? null : c.id))}
+              >
+                &#9662;
+              </button>
+            </div>
+            <div className={`nav-mobile-sub ${expanded === c.id ? "open" : ""}`}>
+              {(SUBCATEGORIES[c.id] || []).map((sub) => (
+                <Link key={sub} to={`/category/${c.id}`} className="nav-mobile-sub-link" onClick={closeMobile}>
+                  {sub}
+                </Link>
+              ))}
+            </div>
+          </div>
         ))}
-
-        <div className="navbar-search navbar-search-mobile">
-          <SearchBar onNavigate={() => setOpen(false)} />
-        </div>
-        <div className="navbar-auth navbar-auth-mobile">
-          <AuthLinks onNavigate={() => setOpen(false)} />
-        </div>
       </nav>
     </header>
   );

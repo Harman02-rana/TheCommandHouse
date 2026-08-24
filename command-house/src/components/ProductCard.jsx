@@ -1,18 +1,31 @@
 import WhatsAppButton from "./WhatsAppButton";
+import PlaceholderImage from "./PlaceholderImage";
 import { slugify } from "../data/products";
 
 export default function ProductCard({ item, categoryName, icon }) {
   return (
     <div className="product-card" id={`item-${slugify(item.name)}`}>
-      <div className="product-thumb">
-        <span>{icon}</span>
-      </div>
+      <PlaceholderImage
+        src={item.image}
+        alt={item.name}
+        icon={icon}
+        className="product-thumb"
+      />
       <div className="product-body">
         <h3>{item.name}</h3>
         <p>{item.desc}</p>
+        {item.sizes && (
+          <div className="showcase-card-sizes">
+            {item.sizes.map((s) => (
+              <span key={s} className="size-chip">
+                {s}
+              </span>
+            ))}
+          </div>
+        )}
         <WhatsAppButton
           small
-          message={`Hi! I'd like to enquire about "${item.name}" (${categoryName}).`}
+          message={`Hi, I am interested in ${item.name} (${categoryName}). Please share more details.`}
         >
           Enquire Now
         </WhatsAppButton>

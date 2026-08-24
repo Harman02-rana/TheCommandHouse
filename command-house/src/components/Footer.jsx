@@ -7,30 +7,27 @@ export default function Footer() {
       <div className="footer-inner">
         <div className="footer-col">
           <div className="brand footer-brand">
-            <span className="brand-mark">🏠</span>
+            <img src="/CH.jpeg" alt="The Command House" className="brand-mark" />
             <span className="brand-name">{BRAND.name}</span>
           </div>
           <p className="footer-tagline">{BRAND.tagline}</p>
           <p className="footer-desc">
-            Your trusted vendor for NCC uniforms, adventure &amp; trekking
-            gear, tour logistics and formal wear.
+            Your trusted vendor for NCC uniforms, formal wear and sports
+            kits — quality gear for cadets, students and institutions.
           </p>
         </div>
 
         <div className="footer-col">
-          <h4>Categories</h4>
+          <h4>Quick Links</h4>
           <ul>
+            <li>
+              <Link to="/">Home</Link>
+            </li>
             {categories.map((c) => (
               <li key={c.id}>
                 <Link to={`/category/${c.id}`}>{c.name}</Link>
               </li>
             ))}
-          </ul>
-        </div>
-
-        <div className="footer-col">
-          <h4>Company</h4>
-          <ul>
             <li>
               <Link to="/about">About Us</Link>
             </li>
@@ -43,15 +40,34 @@ export default function Footer() {
         <div className="footer-col">
           <h4>Get in Touch</h4>
           <ul className="contact-list">
+            <li>💬 WhatsApp: {BRAND.phone}</li>
             <li>📞 {BRAND.phone}</li>
             <li>✉️ {BRAND.email}</li>
             <li>📍 {BRAND.address}</li>
           </ul>
         </div>
+
+        <div className="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li>
+              <Link to="/legal/privacy-policy">Privacy Policy</Link>
+            </li>
+            <li>
+              <Link to="/legal/terms-and-conditions">Terms &amp; Conditions</Link>
+            </li>
+            <li>
+              <Link to="/legal/shipping-delivery">Shipping &amp; Delivery</Link>
+            </li>
+            <li>
+              <Link to="/legal/returns-refund">Returns &amp; Refund</Link>
+            </li>
+          </ul>
+        </div>
       </div>
 
       <div className="footer-bottom">
-        &copy; {new Date().getFullYear()} {BRAND.name}. All rights reserved.
+        &copy; {new Date().getFullYear()} {BRAND.name}. All Rights Reserved.
       </div>
     </footer>
   );

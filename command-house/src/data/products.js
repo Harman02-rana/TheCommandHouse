@@ -2,10 +2,12 @@
 export const BRAND = {
   name: "The Command House",
   tagline: "we build with trust",
-  phone: "+91 98765 43210", // TODO: replace with real WhatsApp/contact number
-  whatsapp: "919876543210", // TODO: replace with real number (country code, no +/spaces)
+  phone: "+91 79889 16706",
+  whatsapp: "917988916706",
   email: "support@thecommandhouse.in",
   address: "Shop No. 12, Cantt Road, Your City, State — 000000", // TODO: replace with real address
+  // TODO: add handles only for platforms that will actually be used, e.g. { instagram: "https://instagram.com/..." }
+  social: {},
 };
 
 export const categories = [
@@ -18,71 +20,26 @@ export const categories = [
     description:
       "Complete range of NCC uniforms, badges, belts and accessories tailored to regulation standards for Army, Navy and Air Wing cadets — trusted by units across the region.",
     items: [
-      { name: "NCC Uniform Set (Male)", desc: "Regulation shirt & trouser set, Army/Navy/Air Wing pattern." },
-      { name: "NCC Uniform Set (Female)", desc: "Regulation shirt & trouser/salwar set as per wing." },
-      { name: "NCC Beret", desc: "Wing-specific colour, standard sizes." },
-      { name: "Belt & Buckle", desc: "Web belt with brass buckle, NCC insignia." },
-      { name: "Rank Badges & Insignia", desc: "Wing flashes, rank slides, name plates." },
-      { name: "DMS Shoes", desc: "Direct Moulded Sole parade shoes." },
-      { name: "Lanyard & Whistle", desc: "Standard issue lanyard set." },
-      { name: "Puggree (Turban)", desc: "For Sikh cadets, wing-specific colour." },
-      { name: "Haversack & Water Bottle", desc: "Camp-ready field kit." },
-      { name: "Anklets & Gaiters", desc: "Parade and camp use." },
-    ],
-  },
-  {
-    id: "adventure",
-    name: "Adventure",
-    fullName: "Adventure Sports Gear",
-    icon: "🧗",
-    tagline: "Rock climbing & rappelling equipment built for rugged use",
-    description:
-      "Certified-grade adventure sports equipment for rock climbing, rappelling and obstacle training — supplied for institutional camps, adventure clubs and NCC/NSS activities.",
-    items: [
-      { name: "Climbing Harness", desc: "Adjustable, full-body & seat harness options." },
-      { name: "Steel Carabiners", desc: "Screw-gate, load-rated for rappelling." },
-      { name: "Rappelling Rope", desc: "Static kernmantle rope, various lengths." },
-      { name: "Adventure Helmet", desc: "Impact-rated climbing helmet." },
-      { name: "Rock Climbing Shoes", desc: "Grip-sole footwear for rock craft." },
-      { name: "Belay Gloves", desc: "Reinforced palm for rope handling." },
-      { name: "Ascender/Descender Kit", desc: "Figure-8 descender, jumar ascender." },
-      { name: "Adventure Rucksack", desc: "Rugged pack for expedition camps." },
-    ],
-  },
-  {
-    id: "trekking",
-    name: "Trekking Equipments",
-    fullName: "Trekking Equipments",
-    icon: "🏔️",
-    tagline: "High-altitude trekking gear for expeditions and camps",
-    description:
-      "Everything needed for high-altitude treks and multi-day expeditions — backpacks, sleeping systems, weatherproof shelter and footwear for institutional and personal use.",
-    items: [
-      { name: "Trekking Backpack", desc: "40L–65L capacity, rain cover included." },
-      { name: "Sleeping Bag", desc: "Cold-weather rated, compact carry." },
-      { name: "Trekking Pole (Pair)", desc: "Adjustable aluminium poles." },
-      { name: "Dome Tent", desc: "2–4 person, weatherproof." },
-      { name: "Rain Poncho", desc: "Full-cover waterproof poncho." },
-      { name: "Trekking Shoes", desc: "Ankle-support, grip-sole boots." },
-      { name: "LED Headlamp", desc: "Rechargeable, adjustable beam." },
-      { name: "Thermal Wear Set", desc: "Base-layer for high altitude." },
-    ],
-  },
-  {
-    id: "tours",
-    name: "Tour & Travels",
-    fullName: "Tour & Travels",
-    icon: "🚌",
-    tagline: "Group logistics for camps, expeditions and institutional tours",
-    description:
-      "End-to-end tour and travel arrangements for NCC camps, adventure expeditions and institutional trips — transport, stay, permits and guided itineraries handled for you.",
-    items: [
-      { name: "Camp & Expedition Logistics", desc: "Full on-ground support for training camps." },
-      { name: "Group Bus/Tempo Travel", desc: "Chartered transport for units & institutions." },
-      { name: "Institutional Tour Packages", desc: "Custom packages for schools & colleges." },
-      { name: "Accommodation Arrangements", desc: "Group stay booking near camp/trek sites." },
-      { name: "Permits & Guide Services", desc: "Local permits and certified guides." },
-      { name: "Custom Itinerary Planning", desc: "Tailored day-wise trip planning." },
+      {
+        name: "NCC Uniform Set (Male)",
+        desc: "Regulation shirt & trouser set, Army/Navy/Air Wing pattern.",
+        sizes: ["S", "M", "L", "XL", "XXL"],
+        image: null,
+      },
+      {
+        name: "NCC Uniform Set (Female)",
+        desc: "Regulation shirt & trouser/salwar set as per wing.",
+        sizes: ["S", "M", "L", "XL"],
+        image: null,
+      },
+      { name: "NCC Beret", desc: "Wing-specific colour, standard sizes.", sizes: ["54", "56", "58", "60"], image: null },
+      { name: "Belt & Buckle", desc: "Web belt with brass buckle, NCC insignia.", sizes: null, image: null },
+      { name: "Rank Badges & Insignia", desc: "Wing flashes, rank slides, name plates.", sizes: null, image: null },
+      { name: "DMS Shoes", desc: "Direct Moulded Sole parade shoes.", sizes: ["6", "7", "8", "9", "10", "11"], image: null },
+      { name: "Lanyard & Whistle", desc: "Standard issue lanyard set.", sizes: null, image: null },
+      { name: "Puggree (Turban)", desc: "For Sikh cadets, wing-specific colour.", sizes: null, image: null },
+      { name: "Haversack & Water Bottle", desc: "Camp-ready field kit.", sizes: null, image: null },
+      { name: "Anklets & Gaiters", desc: "Parade and camp use.", sizes: ["Free Size"], image: null },
     ],
   },
   {
@@ -94,12 +51,34 @@ export const categories = [
     description:
       "Smart, durable formal wear for schools, colleges and institutions — shirts, trousers, blazers and accessories made to standard sizing and bulk order requirements.",
     items: [
-      { name: "Formal Shirt & Trouser Set", desc: "Institutional formal sets, all sizes." },
-      { name: "Blazer", desc: "Tailored blazer with institution crest option." },
-      { name: "Tie & Belt Set", desc: "Matching accessories, house colours available." },
-      { name: "Formal Shoes", desc: "Black leather formal footwear." },
-      { name: "ID Card Holder", desc: "Clip-on & lanyard styles." },
-      { name: "School/College Uniform", desc: "Bulk institutional uniform orders." },
+      {
+        name: "Formal Shirt & Trouser Set",
+        desc: "Institutional formal sets, all sizes.",
+        sizes: ["S", "M", "L", "XL", "XXL"],
+        image: null,
+      },
+      { name: "Blazer", desc: "Tailored blazer with institution crest option.", sizes: ["S", "M", "L", "XL"], image: null },
+      { name: "Tie & Belt Set", desc: "Matching accessories, house colours available.", sizes: null, image: null },
+      { name: "Formal Shoes", desc: "Black leather formal footwear.", sizes: ["6", "7", "8", "9", "10", "11"], image: null },
+      { name: "ID Card Holder", desc: "Clip-on & lanyard styles.", sizes: null, image: null },
+      { name: "School/College Uniform", desc: "Bulk institutional uniform orders.", sizes: ["S", "M", "L", "XL"], image: null },
+    ],
+  },
+  {
+    id: "sports-kit",
+    name: "Sports Kit",
+    fullName: "Sports Kits & Activewear",
+    icon: "🏅",
+    tagline: "Tracksuits, jerseys and activewear built for training and matches",
+    description:
+      "Performance-ready sports kits for institutional PT, training and competition — tracksuits, jerseys, shorts and footwear made to hold up to daily wear.",
+    items: [
+      { name: "Tracksuit", desc: "Two-piece training tracksuit, breathable fabric.", sizes: ["S", "M", "L", "XL", "XXL"], image: null },
+      { name: "Sports T-Shirt / Jersey", desc: "Quick-dry jersey, house colours available.", sizes: ["S", "M", "L", "XL"], image: null },
+      { name: "PT Shorts", desc: "Lightweight shorts for training and PT.", sizes: ["S", "M", "L", "XL"], image: null },
+      { name: "Sports Shoes", desc: "Grip-sole shoes for track and field use.", sizes: ["6", "7", "8", "9", "10", "11"], image: null },
+      { name: "Sports Kit Bag", desc: "Durable kit bag for daily training carry.", sizes: null, image: null },
+      { name: "Sports Socks & Cap", desc: "Matching set for team kits.", sizes: ["Free Size"], image: null },
     ],
   },
 ];
@@ -112,6 +91,12 @@ export const slugify = (str) =>
     .trim()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "");
+
+// A hand-picked cross-category set for the homepage product showcase.
+// Add/remove entries here to control what appears on the homepage carousel.
+export const featuredProducts = categories.flatMap((c) =>
+  c.items.slice(0, 2).map((item) => ({ ...item, categoryId: c.id, categoryName: c.name, icon: c.icon }))
+);
 
 // Flat, searchable index of every category and every item across the site.
 export const searchIndex = categories.flatMap((c) => [

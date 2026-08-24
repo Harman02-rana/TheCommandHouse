@@ -13,17 +13,17 @@ export default function About() {
         <div className="about-content">
           <h2>Who We Are</h2>
           <p>
-            {BRAND.name} is a dedicated vendor for NCC uniforms, adventure
-            and trekking equipment, tour &amp; travel logistics, and formal
-            wear. We supply cadets, institutions, adventure clubs and
+            {BRAND.name} is a dedicated vendor for NCC uniforms, formal
+            wear and sports kits. We supply cadets, institutions and
             individuals with gear that meets regulation standards and holds
-            up to real use in the field.
+            up to real use — on the parade ground, in the classroom and on
+            the field.
           </p>
           <p>
             From a single uniform to bulk institutional orders, we handle
             every request with the same attention to fit, quality and
             timely delivery — because when you're heading into a camp, a
-            climb or a parade ground, your gear needs to work.
+            match or a parade ground, your gear needs to work.
           </p>
 
           <h2>What We Offer</h2>
