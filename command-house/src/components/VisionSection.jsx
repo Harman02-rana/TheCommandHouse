@@ -4,7 +4,6 @@ export default function VisionSection() {
       <div className="vision-grid">
         <div className="vision-image">
           <div className="ph-placeholder vision-placeholder" role="img" aria-label="The Command House vision">
-            <span className="ph-placeholder-icon">🎖️</span>
             <span className="ph-placeholder-label">Photo coming soon</span>
           </div>
         </div>

@@ -8,7 +8,7 @@ export default function FinalCta() {
       <h2>Looking for NCC uniforms, formal wear or sports kits?</h2>
       <p>Let's talk. We're just a WhatsApp message away.</p>
       <a
-        className="cta-wa-btn"
+        className="btn-outline-gold cta-wa-btn"
         href={waLink("Hi! I'd like to know more about The Command House.")}
         target="_blank"
         rel="noopener noreferrer"

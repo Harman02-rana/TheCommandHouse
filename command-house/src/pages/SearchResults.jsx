@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { searchSite } from "../data/products";
+import { CategoryGlyph } from "../components/ProductGlyph";
 
 export default function SearchResults() {
   const [params] = useSearchParams();
@@ -36,7 +37,9 @@ export default function SearchResults() {
           <div className="search-results-grid">
             {results.map((entry) => (
               <Link to={entry.href} className="search-result-card" key={entry.href}>
-                <div className="search-result-card-icon">{entry.icon}</div>
+                <div className="search-result-card-icon">
+                  <CategoryGlyph categoryId={entry.categoryId} size={26} />
+                </div>
                 <div>
                   <span className="search-result-card-cat">
                     {entry.type === "category" ? "Category" : entry.categoryName}

@@ -1,59 +1,97 @@
-import { useEffect } from "react";
-import { useParams, Link, Navigate } from "react-router-dom";
-import { getCategory, categories } from "../data/products";
+import { useEffect, useMemo, useState } from "react";
+import { useParams, Navigate } from "react-router-dom";
+import { getCategory, getCategoryFacets } from "../data/products";
 import ProductCard from "../components/ProductCard";
-import WhatsAppButton from "../components/WhatsAppButton";
+import CategoryToolbar from "../components/CategoryToolbar";
+import CompleteKit from "../components/CompleteKit";
+import BulkOrders from "../components/BulkOrders";
+import TrustStrip from "../components/TrustStrip";
+
+const emptyFilters = () => ({ group: new Set(), gender: new Set(), size: new Set() });
 
 export default function CategoryPage() {
   const { id } = useParams();
   const category = getCategory(id);
+  const [filters, setFilters] = useState(emptyFilters);
+  const [sort, setSort] = useState("featured");
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    setFilters(emptyFilters());
+    setSort("featured");
   }, [id]);
+
+  const facets = useMemo(
+    () => (category ? getCategoryFacets(category) : { groups: [], genders: [], sizes: [] }),
+    [category]
+  );
+
+  const visibleItems = useMemo(() => {
+    if (!category) return [];
+    let items = category.items.filter((item) => {
+      if (filters.group.size && !filters.group.has(item.group)) return false;
+      if (filters.gender.size && !filters.gender.has(item.gender)) return false;
+      if (filters.size.size && !(item.sizes || []).some((s) => filters.size.has(s))) return false;
+      return true;
+    });
+    if (sort === "name-asc") items = [...items].sort((a, b) => a.name.localeCompare(b.name));
+    return items;
+  }, [category, filters, sort]);
 
   if (!category) return <Navigate to="/" replace />;
 
-  const otherCategories = categories.filter((c) => c.id !== id);
+  const toggleFilter = (facet, value) => {
+    setFilters((prev) => {
+      const nextSet = new Set(prev[facet]);
+      if (nextSet.has(value)) nextSet.delete(value);
+      else nextSet.add(value);
+      return { ...prev, [facet]: nextSet };
+    });
+  };
+
+  const resetFilters = () => setFilters(emptyFilters());
+  const activeFilterCount = filters.group.size + filters.gender.size + filters.size.size;
 
   return (
     <>
-      <section className="category-hero">
-        <div className="category-hero-inner">
-          <div className="category-hero-icon">{category.icon}</div>
-          <h1>{category.fullName}</h1>
-          <p>{category.description}</p>
-          <WhatsAppButton
-            message={`Hi! I'd like to enquire about ${category.fullName}.`}
-          >
-            Enquire About This Category
-          </WhatsAppButton>
-        </div>
+      <section className="cat-header">
+        <span className="cat-header-eyebrow">{category.name}</span>
+        <h1 className="cat-header-title">{category.fullName}</h1>
+        <span className="cat-header-count">{category.items.length} Products</span>
       </section>
 
-      <section className="products-section">
-        <div className="product-grid">
-          {category.items.map((item) => (
-            <ProductCard
-              key={item.name}
-              item={item}
-              categoryName={category.name}
-              icon={category.icon}
-            />
-          ))}
-        </div>
+      <section className="cat-products-section" id="products">
+        <CategoryToolbar
+          facets={facets}
+          filters={filters}
+          onToggleFilter={toggleFilter}
+          onResetFilters={resetFilters}
+          activeFilterCount={activeFilterCount}
+          sort={sort}
+          onSortChange={setSort}
+          resultCount={visibleItems.length}
+          totalCount={category.items.length}
+        />
+
+        {visibleItems.length > 0 ? (
+          <div className="pgrid">
+            {visibleItems.map((item) => (
+              <ProductCard key={item.name} item={item} categoryName={category.name} />
+            ))}
+          </div>
+        ) : (
+          <div className="cat-empty">
+            <p>No products match these filters.</p>
+            <button type="button" className="cat-filter-reset" onClick={resetFilters}>
+              Reset filters
+            </button>
+          </div>
+        )}
       </section>
 
-      <section className="other-categories">
-        <h2>Explore Other Categories</h2>
-        <div className="other-grid">
-          {otherCategories.map((c) => (
-            <Link to={`/category/${c.id}`} className="other-chip" key={c.id}>
-              <span>{c.icon}</span> {c.name}
-            </Link>
-          ))}
-        </div>
-      </section>
+      {category.kitPicks && <CompleteKit category={category} />}
+      <BulkOrders category={category} />
+      <TrustStrip />
     </>
   );
 }

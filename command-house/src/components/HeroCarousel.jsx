@@ -107,7 +107,7 @@ export default function HeroCarousel() {
             <PlaceholderImage
               src={slide.image}
               alt={slide.alt}
-              icon="🎖️"
+              icon=""
               label="Photo coming soon"
               className="hero-slide-image"
             />
@@ -132,7 +132,11 @@ export default function HeroCarousel() {
                 </footer>
               </blockquote>
 
-              <button type="button" className="hero-cta" onClick={() => navigate(`/category/${slide.categoryId}`)}>
+              <button
+                type="button"
+                className="btn-outline-gold hero-cta"
+                onClick={() => navigate(`/category/${slide.categoryId}`)}
+              >
                 {slide.cta} <span aria-hidden="true">&rarr;</span>
               </button>
             </div>

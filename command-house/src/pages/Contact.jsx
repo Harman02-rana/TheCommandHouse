@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { BRAND } from "../data/products";
 import WhatsAppButton, { waLink } from "../components/WhatsAppButton";
+import { PhoneIcon, MailIcon, PinIcon } from "../components/Icon";
 
 export default function Contact() {
   const [form, setForm] = useState({ name: "", phone: "", message: "" });
@@ -26,21 +27,27 @@ export default function Contact() {
             <h2>Reach Us Directly</h2>
             <ul className="contact-info-list">
               <li>
-                <span>📞</span>
+                <span className="contact-info-icon">
+                  <PhoneIcon size={17} />
+                </span>
                 <div>
                   <strong>Phone</strong>
                   <a href={`tel:${BRAND.phone.replace(/\s/g, "")}`}>{BRAND.phone}</a>
                 </div>
               </li>
               <li>
-                <span>✉️</span>
+                <span className="contact-info-icon">
+                  <MailIcon size={17} />
+                </span>
                 <div>
                   <strong>Email</strong>
                   <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
                 </div>
               </li>
               <li>
-                <span>📍</span>
+                <span className="contact-info-icon">
+                  <PinIcon size={17} />
+                </span>
                 <div>
                   <strong>Address</strong>
                   <p>{BRAND.address}</p>

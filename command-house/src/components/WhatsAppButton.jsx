@@ -6,10 +6,16 @@ export function waLink(message) {
   return `https://wa.me/${BRAND.whatsapp}?text=${text}`;
 }
 
-export default function WhatsAppButton({ message = "Hi! I'd like to enquire about your products.", small = false, children }) {
+export default function WhatsAppButton({
+  message = "Hi! I'd like to enquire about your products.",
+  small = false,
+  variant = "green",
+  children,
+}) {
+  const base = small ? "btn-wa-small" : "btn-wa";
   return (
     <a
-      className={small ? "btn-wa-small" : "btn-wa"}
+      className={variant === "orange" ? `${base} ${base}-orange` : base}
       href={waLink(message)}
       target="_blank"
       rel="noopener noreferrer"

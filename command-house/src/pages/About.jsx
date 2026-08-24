@@ -1,5 +1,6 @@
 import { categories, BRAND } from "../data/products";
 import WhatsAppButton from "../components/WhatsAppButton";
+import { CategoryGlyph } from "../components/ProductGlyph";
 
 export default function About() {
   return (
@@ -30,7 +31,9 @@ export default function About() {
           <ul className="about-list">
             {categories.map((c) => (
               <li key={c.id}>
-                <span className="about-list-icon">{c.icon}</span>
+                <span className="about-list-icon">
+                  <CategoryGlyph categoryId={c.id} size={24} />
+                </span>
                 <div>
                   <strong>{c.fullName}</strong>
                   <p>{c.tagline}</p>

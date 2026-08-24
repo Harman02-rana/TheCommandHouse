@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { categories, BRAND } from "../data/products";
 import WhatsAppIcon from "./WhatsAppIcon";
+import { PhoneIcon, MailIcon, PinIcon } from "./Icon";
 
 export default function Footer() {
   return (
@@ -44,9 +45,15 @@ export default function Footer() {
             <li className="contact-list-wa">
               <WhatsAppIcon size={15} /> WhatsApp: {BRAND.phone}
             </li>
-            <li>📞 {BRAND.phone}</li>
-            <li>✉️ {BRAND.email}</li>
-            <li>📍 {BRAND.address}</li>
+            <li className="contact-list-wa">
+              <PhoneIcon size={15} /> {BRAND.phone}
+            </li>
+            <li className="contact-list-wa">
+              <MailIcon size={15} /> {BRAND.email}
+            </li>
+            <li className="contact-list-wa">
+              <PinIcon size={15} /> {BRAND.address}
+            </li>
           </ul>
         </div>
 
