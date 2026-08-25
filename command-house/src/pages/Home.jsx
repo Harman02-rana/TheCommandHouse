@@ -2,6 +2,7 @@ import HeroCarousel from "../components/HeroCarousel";
 import ProductsCarousel from "../components/ProductsCarousel";
 import DealsCarousel from "../components/DealsCarousel";
 import VisionSection from "../components/VisionSection";
+import TrustedPartners from "../components/TrustedPartners";
 import CeoSection from "../components/CeoSection";
 import FinalCta from "../components/FinalCta";
 
@@ -16,6 +17,7 @@ export default function Home() {
       <ProductsCarousel />
       <DealsCarousel />
       <VisionSection />
+      <TrustedPartners />
       <CeoSection />
       <FinalCta />
     </>
