@@ -222,12 +222,16 @@ p {
 }
 
 .brand-name {
-  font-size: 15.5px;
+  font-family: "Cinzel", "Segoe UI", serif;
+  font-size: 17px;
   font-weight: 600;
-  letter-spacing: 2.2px;
+  letter-spacing: 2.6px;
   text-transform: uppercase;
-  color: var(--offwhite);
   white-space: nowrap;
+  background: linear-gradient(135deg, var(--offwhite) 0%, var(--gold) 55%, var(--offwhite) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 /* Desktop primary nav */
@@ -3262,6 +3266,54 @@ section {
 .about-list li p {
   margin: 4px 0 0;
   font-size: 13.5px;
+}
+
+.about-why-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.about-why-list li {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  box-shadow: 0 10px 30px rgba(42, 38, 34, 0.05);
+}
+
+.about-why-list li strong {
+  display: block;
+  font-size: 14.5px;
+  margin-bottom: 4px;
+}
+
+.about-why-list li p {
+  margin: 0;
+  font-size: 13.5px;
+}
+
+.about-closing {
+  text-align: center;
+  margin: 8px 0 36px;
+}
+
+.about-closing strong {
+  display: block;
+  color: var(--offwhite);
+  font-size: 19px;
+  margin-bottom: 4px;
+}
+
+.about-closing span {
+  color: var(--orange);
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  font-size: 13px;
+  text-transform: uppercase;
 }
 
 .about-cta {

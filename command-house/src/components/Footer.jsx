@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { categories, BRAND } from "../data/products";
 import WhatsAppIcon from "./WhatsAppIcon";
-import { PhoneIcon, MailIcon, PinIcon } from "./Icon";
+import { MailIcon, PinIcon } from "./Icon";
 
 export default function Footer() {
   return (
@@ -14,8 +14,8 @@ export default function Footer() {
           </div>
           <p className="footer-tagline">{BRAND.tagline}</p>
           <p className="footer-desc">
-            Your trusted vendor for NCC uniforms, formal wear and sports
-            kits — quality gear for cadets, students and institutions.
+            The Command House is the name cadets, students and institutions
+            turn to for NCC uniforms, formal wear and sports kits.
           </p>
         </div>
 
@@ -44,9 +44,6 @@ export default function Footer() {
           <ul className="contact-list">
             <li className="contact-list-wa">
               <WhatsAppIcon size={15} /> WhatsApp: {BRAND.phone}
-            </li>
-            <li className="contact-list-wa">
-              <PhoneIcon size={15} /> {BRAND.phone}
             </li>
             <li className="contact-list-wa">
               <MailIcon size={15} /> {BRAND.email}
