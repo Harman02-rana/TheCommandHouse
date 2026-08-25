@@ -4,7 +4,7 @@
 // edited here without touching the carousel component.
 export const heroSlides = [
   {
-    image: null,
+    image: "/hero-ncc-rdc.jpg",
     alt: "Cadet in NCC uniform at a Republic Day camp",
     eyebrow: "REAL STORIES. REAL PRIDE.",
     title: ["MADE FOR", "THOSE MOMENTS."],

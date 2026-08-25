@@ -1,21 +1,33 @@
+import PlaceholderImage from "./PlaceholderImage";
+
+const VISION_PHOTO = "/vision-photo.jpg";
+
 export default function VisionSection() {
   return (
     <section className="vision-section">
       <div className="vision-grid">
-        <div className="vision-image">
-          <div className="ph-placeholder vision-placeholder" role="img" aria-label="The Command House vision">
-            <span className="ph-placeholder-label">Photo coming soon</span>
-          </div>
+        <div className="vision-photo-box">
+          <PlaceholderImage
+            src={VISION_PHOTO}
+            alt="NCC cadet on parade ground at sunset"
+            icon=""
+            label="Photo coming soon"
+            className="vision-photo-image"
+          />
         </div>
-        <div className="vision-content">
+
+        <div className="vision-overlay">
           <span className="badge">Our Vision</span>
           <h2>Uniform excellence, built to last</h2>
           <p>
             The Command House exists to give cadets, students and institutions
             uniforms and kits they can depend on — regulation-fit, well made,
-            and ready when they're needed. From a single NCC uniform to a
-            bulk order for an entire unit, every piece is handled with the
-            same commitment to quality and reliability.
+            and ready when they're needed.
+          </p>
+          <p>
+            From a single NCC uniform to a bulk order for an entire unit,
+            every piece is handled with the same commitment to quality and
+            reliability.
           </p>
           <p>
             We work closely with cadets, schools and organisations to get
