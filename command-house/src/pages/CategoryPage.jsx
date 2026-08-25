@@ -3,6 +3,7 @@ import { useParams, Navigate } from "react-router-dom";
 import { getCategory, getCategoryFacets } from "../data/products";
 import ProductCard from "../components/ProductCard";
 import CategoryToolbar from "../components/CategoryToolbar";
+import CategorySidebar from "../components/CategorySidebar";
 import CompleteKit from "../components/CompleteKit";
 import BulkOrders from "../components/BulkOrders";
 import TrustStrip from "../components/TrustStrip";
@@ -35,6 +36,7 @@ export default function CategoryPage() {
       return true;
     });
     if (sort === "name-asc") items = [...items].sort((a, b) => a.name.localeCompare(b.name));
+    if (sort === "name-desc") items = [...items].sort((a, b) => b.name.localeCompare(a.name));
     return items;
   }, [category, filters, sort]);
 
@@ -52,6 +54,15 @@ export default function CategoryPage() {
   const resetFilters = () => setFilters(emptyFilters());
   const activeFilterCount = filters.group.size + filters.gender.size + filters.size.size;
 
+  // The top pill row is a single-select "type" quick-filter (like a
+  // storefront's ALL/category tab row), distinct from the sidebar's
+  // multi-select checkboxes — clicking a pill replaces the group filter
+  // outright rather than toggling into a multi-select set.
+  const setGroupOnly = (group) => {
+    setFilters((prev) => ({ ...prev, group: group ? new Set([group]) : new Set() }));
+  };
+  const showGroupPills = facets.groups.length > 1;
+
   return (
     <>
       <section className="cat-header">
@@ -61,32 +72,66 @@ export default function CategoryPage() {
       </section>
 
       <section className="cat-products-section" id="products">
-        <CategoryToolbar
-          facets={facets}
-          filters={filters}
-          onToggleFilter={toggleFilter}
-          onResetFilters={resetFilters}
-          activeFilterCount={activeFilterCount}
-          sort={sort}
-          onSortChange={setSort}
-          resultCount={visibleItems.length}
-          totalCount={category.items.length}
-        />
-
-        {visibleItems.length > 0 ? (
-          <div className="pgrid">
-            {visibleItems.map((item) => (
-              <ProductCard key={item.name} item={item} categoryName={category.name} />
+        {showGroupPills && (
+          <div className="cat-pill-row">
+            <button
+              type="button"
+              className={`cat-pill ${filters.group.size === 0 ? "active" : ""}`}
+              onClick={() => setGroupOnly(null)}
+            >
+              All
+            </button>
+            {facets.groups.map((g) => (
+              <button
+                key={g}
+                type="button"
+                className={`cat-pill ${filters.group.size === 1 && filters.group.has(g) ? "active" : ""}`}
+                onClick={() => setGroupOnly(g)}
+              >
+                {g}
+              </button>
             ))}
           </div>
-        ) : (
-          <div className="cat-empty">
-            <p>No products match these filters.</p>
-            <button type="button" className="cat-filter-reset" onClick={resetFilters}>
-              Reset filters
-            </button>
-          </div>
         )}
+
+        <div className="cat-layout">
+          <CategorySidebar
+            facets={facets}
+            filters={filters}
+            onToggleFilter={toggleFilter}
+            onResetFilters={resetFilters}
+            activeFilterCount={activeFilterCount}
+          />
+
+          <div className="cat-main">
+            <CategoryToolbar
+              facets={facets}
+              filters={filters}
+              onToggleFilter={toggleFilter}
+              onResetFilters={resetFilters}
+              activeFilterCount={activeFilterCount}
+              sort={sort}
+              onSortChange={setSort}
+              resultCount={visibleItems.length}
+              totalCount={category.items.length}
+            />
+
+            {visibleItems.length > 0 ? (
+              <div className="pgrid">
+                {visibleItems.map((item) => (
+                  <ProductCard key={item.name} item={item} categoryId={category.id} />
+                ))}
+              </div>
+            ) : (
+              <div className="cat-empty">
+                <p>No products match these filters.</p>
+                <button type="button" className="cat-filter-reset" onClick={resetFilters}>
+                  Reset filters
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
       </section>
 
       {category.kitPicks && <CompleteKit category={category} />}

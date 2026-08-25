@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from "react";
 
 const SORT_OPTIONS = [
   { id: "featured", label: "Featured" },
-  { id: "name-asc", label: "Name: A–Z" },
+  { id: "name-asc", label: "Name: A to Z" },
+  { id: "name-desc", label: "Name: Z to A" },
 ];
 
 // Same panel markup renders as a desktop dropdown or a mobile bottom sheet —
@@ -47,7 +48,7 @@ export default function CategoryToolbar({
         {hasFilters && (
           <button
             type="button"
-            className={`cat-toolbar-btn ${openPanel === "filter" ? "open" : ""}`}
+            className={`cat-toolbar-btn cat-toolbar-btn-filter ${openPanel === "filter" ? "open" : ""}`}
             aria-expanded={openPanel === "filter"}
             onClick={() => setOpenPanel((p) => (p === "filter" ? null : "filter"))}
           >
@@ -62,11 +63,14 @@ export default function CategoryToolbar({
 
         <button
           type="button"
-          className={`cat-toolbar-btn cat-toolbar-sort ${openPanel === "sort" ? "open" : ""}`}
+          className={`cat-sort-trigger ${openPanel === "sort" ? "open" : ""}`}
           aria-expanded={openPanel === "sort"}
           onClick={() => setOpenPanel((p) => (p === "sort" ? null : "sort"))}
         >
-          Sort By <span className="cat-toolbar-sort-value">{sortLabel}</span>
+          Sort: <span className="cat-toolbar-sort-value">{sortLabel}</span>
+          <svg className="cat-sort-chevron" width="11" height="7" viewBox="0 0 11 7" fill="none" aria-hidden="true">
+            <path d="M1 1l4.5 4.5L10 1" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
         </button>
       </div>
 

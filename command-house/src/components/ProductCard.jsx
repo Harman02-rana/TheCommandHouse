@@ -1,14 +1,13 @@
 import { useState } from "react";
-import { waLink } from "./WhatsAppButton";
+import { Link } from "react-router-dom";
 import PlaceholderImage from "./PlaceholderImage";
 import ProductGlyph from "./ProductGlyph";
 import { slugify } from "../data/products";
 
-// Minimal, image-first ecommerce card. The whole image+body surface is a
-// WhatsApp enquiry link today — swap that <a> for a <Link to={`/product/...`}>
-// once real product-detail pages exist; the rest of the card (image slot,
-// wishlist toggle, meta layout) is already structured for that.
-export default function ProductCard({ item, categoryName }) {
+// Minimal, image-first ecommerce card. The whole image+body surface links
+// to the product's PDP (/product/:categoryId/:slug); the WhatsApp enquiry
+// itself now happens from that page.
+export default function ProductCard({ item, categoryId }) {
   const [saved, setSaved] = useState(false);
   const sizeRange =
     item.sizes && item.sizes.length > 1
@@ -17,12 +16,10 @@ export default function ProductCard({ item, categoryName }) {
 
   return (
     <article className="pcard" id={`item-${slugify(item.name)}`}>
-      <a
+      <Link
         className="pcard-link"
-        href={waLink(`Hi, I am interested in ${item.name} (${categoryName}). Please share more details.`)}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`Enquire about ${item.name}`}
+        to={`/product/${categoryId}/${slugify(item.name)}`}
+        aria-label={`View ${item.name}`}
       >
         <div className="pcard-image-wrap">
           <PlaceholderImage
@@ -32,7 +29,7 @@ export default function ProductCard({ item, categoryName }) {
             className="pcard-image"
           />
           <span className="pcard-cta">
-            Enquire Now <span aria-hidden="true">&rarr;</span>
+            View Details <span aria-hidden="true">&rarr;</span>
           </span>
         </div>
 
@@ -47,7 +44,7 @@ export default function ProductCard({ item, categoryName }) {
             {sizeRange && <span className="pcard-sizes">Sizes {sizeRange}</span>}
           </div>
         </div>
-      </a>
+      </Link>
 
       <button
         type="button"

@@ -1,13 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { deals } from "../data/deals";
 import PlaceholderImage from "./PlaceholderImage";
+import StoryModal from "./StoryModal";
 
-const CARD_GAP = 20;
+const CARD_GAP = 24;
 
 export default function DealsCarousel() {
   const trackRef = useRef(null);
   const dragRef = useRef({ dragging: false, startX: 0, scrollStart: 0, moved: false, pointerId: null });
   const [active, setActive] = useState(0);
+  const [selectedDeal, setSelectedDeal] = useState(null);
 
   const cardStep = useCallback(() => {
     const first = trackRef.current?.querySelector(".deal-card");
@@ -103,7 +105,19 @@ export default function DealsCarousel() {
           onDragStart={(e) => e.preventDefault()}
         >
           {deals.map((d) => (
-            <div className="deal-card" key={d.id}>
+            <div
+              className="deal-card"
+              key={d.id}
+              role="button"
+              tabIndex={0}
+              onClick={() => setSelectedDeal(d)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  setSelectedDeal(d);
+                }
+              }}
+            >
               <PlaceholderImage
                 src={d.image}
                 alt={d.name}
@@ -138,6 +152,8 @@ export default function DealsCarousel() {
           />
         ))}
       </div>
+
+      <StoryModal deal={selectedDeal} onClose={() => setSelectedDeal(null)} />
     </section>
   );
 }

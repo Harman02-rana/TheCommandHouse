@@ -226,6 +226,17 @@ export const categories = [
 
 export const getCategory = (id) => categories.find((c) => c.id === id);
 
+// Looks up a single item by category id + slugified name — the PDP route is
+// /product/:categoryId/:slug rather than a stored numeric id, since items
+// are only ever identified by name in this catalog.
+export function getItem(categoryId, slug) {
+  const category = getCategory(categoryId);
+  if (!category) return null;
+  const item = category.items.find((i) => slugify(i.name) === slug);
+  if (!item) return null;
+  return { item, category };
+}
+
 // Filter facets are derived live from each category's items so the UI never
 // offers an option with zero matching products.
 export function getCategoryFacets(category) {
@@ -273,7 +284,7 @@ export const searchIndex = categories.flatMap((c) => [
     icon: c.icon,
     categoryId: c.id,
     categoryName: c.name,
-    href: `/category/${c.id}#item-${slugify(item.name)}`,
+    href: `/product/${c.id}/${slugify(item.name)}`,
   })),
 ]);
 

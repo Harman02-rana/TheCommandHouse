@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { carouselProducts } from "../data/productsCarousel";
+import { categories } from "../data/products";
 import PlaceholderImage from "./PlaceholderImage";
 import WhatsAppButton from "./WhatsAppButton";
 
@@ -86,6 +87,14 @@ export default function ProductsCarousel() {
         <span className="op-eyebrow">The Command House</span>
         <h2>Our Products</h2>
         <p className="op-sub">Explore our collection, crafted for every occasion.</p>
+
+        <div className="op-cat-links">
+          {categories.map((c) => (
+            <Link key={c.id} to={`/category/${c.id}`} className="op-cat-link">
+              Explore {c.name} <span aria-hidden="true">&rarr;</span>
+            </Link>
+          ))}
+        </div>
       </div>
 
       <div className="op-slider">
