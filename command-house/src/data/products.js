@@ -1,4 +1,6 @@
 // Placeholder catalog data — replace with real products, prices, and photos later.
+import { getProductCover } from "./productImages";
+
 export const BRAND = {
   name: "The Command House",
   tagline: "we build with trust",
@@ -262,6 +264,16 @@ export const slugify = (str) =>
     .trim()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "");
+
+// Auto-fill each item's cover photo from its src/assets/products/<categoryId>/
+// <slug>/ folder (see data/productImages.js) — drop photos in, no manual
+// `image:` editing needed. Falls back to the item's own `image` field (still
+// null for everything by default) if that product's folder has no photos yet.
+for (const c of categories) {
+  for (const item of c.items) {
+    item.image = getProductCover(c.id, slugify(item.name)) || item.image;
+  }
+}
 
 // A hand-picked cross-category set for the homepage product showcase.
 // Add/remove entries here to control what appears on the homepage carousel.

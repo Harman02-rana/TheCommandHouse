@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { getItem, BRAND } from "../data/products";
 import { getGroupDetails, getGroupCare } from "../data/productDetails";
+import { getProductImages } from "../data/productImages";
 import { waLink } from "../components/WhatsAppButton";
 import PlaceholderImage from "../components/PlaceholderImage";
 import ProductGlyph from "../components/ProductGlyph";
@@ -18,12 +19,14 @@ export default function ProductDetailPage() {
   const [selectedSize, setSelectedSize] = useState(found?.item.sizes?.[0] ?? null);
   const [qty, setQty] = useState(BRAND.minOrderQty);
   const [tab, setTab] = useState("details");
+  const [activeImage, setActiveImage] = useState(0);
 
   useEffect(() => {
     window.scrollTo(0, 0);
     setSelectedSize(found?.item.sizes?.[0] ?? null);
     setQty(BRAND.minOrderQty);
     setTab("details");
+    setActiveImage(0);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [categoryId, slug]);
 
@@ -32,6 +35,7 @@ export default function ProductDetailPage() {
   const { item, category } = found;
   const wishKey = `${categoryId}/${slug}`;
   const saved = wishlist.has(wishKey);
+  const images = getProductImages(categoryId, slug);
 
   const related = category.items.filter((i) => i.name !== item.name).slice(0, 4);
 
@@ -54,13 +58,35 @@ export default function ProductDetailPage() {
 
       <section className="pdp-section">
         <div className="pdp-grid">
-          <div className="pdp-gallery">
-            <PlaceholderImage
-              src={item.image}
-              alt={item.name}
-              glyph={<ProductGlyph group={item.group} size={48} />}
-              className="pdp-gallery-image"
-            />
+          <div className="pdp-gallery-col">
+            <div className="pdp-gallery">
+              {images.length > 0 ? (
+                <img src={images[activeImage]} alt={item.name} className="pdp-gallery-image ph-image" />
+              ) : (
+                <PlaceholderImage
+                  alt={item.name}
+                  glyph={<ProductGlyph group={item.group} size={48} />}
+                  label="Photo coming soon"
+                  className="pdp-gallery-image"
+                />
+              )}
+            </div>
+
+            {images.length > 1 && (
+              <div className="pdp-thumbs">
+                {images.map((src, i) => (
+                  <button
+                    key={src}
+                    type="button"
+                    className={`pdp-thumb ${i === activeImage ? "active" : ""}`}
+                    onClick={() => setActiveImage(i)}
+                    aria-label={`Photo ${i + 1}`}
+                  >
+                    <img src={src} alt="" />
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           <div className="pdp-info">
