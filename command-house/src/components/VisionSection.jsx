@@ -25,9 +25,9 @@ export default function VisionSection() {
             and ready when they're needed.
           </p>
           <p>
-            From a single NCC uniform to a bulk order for an entire unit,
-            every piece is handled with the same commitment to quality and
-            reliability.
+            We take on bulk and institutional orders only — from a single
+            unit to an entire institution — every order handled with the
+            same commitment to quality and reliability.
           </p>
           <p>
             We work closely with cadets, schools and organisations to get

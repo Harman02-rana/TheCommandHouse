@@ -142,9 +142,9 @@ export default function ProductsCarousel() {
               </Link>
               <WhatsAppButton
                 small
-                message={`Hi, I am interested in ${p.name}. Please share more details.`}
+                message={`Hi, I'd like a bulk quote for ${p.name}. Please share more details.`}
               >
-                Enquire on WhatsApp
+                Request Bulk Quote
               </WhatsAppButton>
             </div>
           ))}

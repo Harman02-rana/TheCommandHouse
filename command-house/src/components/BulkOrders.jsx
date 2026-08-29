@@ -1,14 +1,16 @@
+import { BRAND } from "../data/products";
 import WhatsAppButton from "./WhatsAppButton";
 
 export default function BulkOrders({ category }) {
   return (
     <section className="bulk-section">
       <div className="bulk-inner">
-        <span className="bulk-eyebrow">Bulk &amp; Institutional Orders</span>
+        <span className="bulk-eyebrow">Bulk &amp; Institutional Orders Only</span>
         <h2>Equipping a unit, school or institution?</h2>
         <p>
-          Get {category.name} uniforms and accessories supplied in bulk, with coordinated
-          sizing and institutional support.
+          We supply {category.name} uniforms and accessories in bulk only —
+          minimum {BRAND.minOrderQty} units — with coordinated sizing and
+          institutional support.
         </p>
         <WhatsAppButton
           variant="orange"

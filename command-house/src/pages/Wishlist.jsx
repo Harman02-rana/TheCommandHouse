@@ -1,0 +1,50 @@
+import { useEffect } from "react";
+import { Link } from "react-router-dom";
+import { getItem } from "../data/products";
+import { useWishlist } from "../context/WishlistContext";
+import ProductCard from "../components/ProductCard";
+
+export default function Wishlist() {
+  const { wishlist } = useWishlist();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
+  const items = [...wishlist]
+    .map((key) => {
+      const [categoryId, slug] = key.split("/");
+      const found = getItem(categoryId, slug);
+      return found ? { ...found, categoryId } : null;
+    })
+    .filter(Boolean);
+
+  return (
+    <>
+      <section className="cat-header">
+        <span className="cat-header-eyebrow">Saved</span>
+        <h1 className="cat-header-title">Your Wishlist</h1>
+        <span className="cat-header-count">
+          {items.length} {items.length === 1 ? "Product" : "Products"}
+        </span>
+      </section>
+
+      <section className="cat-products-section">
+        {items.length > 0 ? (
+          <div className="pgrid">
+            {items.map(({ item, categoryId }) => (
+              <ProductCard key={`${categoryId}/${item.name}`} item={item} categoryId={categoryId} />
+            ))}
+          </div>
+        ) : (
+          <div className="cat-empty">
+            <p>Nothing saved yet — tap the heart on any product to add it here.</p>
+            <Link to="/" className="cat-filter-reset">
+              Browse Products
+            </Link>
+          </div>
+        )}
+      </section>
+    </>
+  );
+}

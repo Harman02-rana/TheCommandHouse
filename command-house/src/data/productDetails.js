@@ -20,7 +20,7 @@ export const GROUP_DETAILS = {
   ],
   Badges: [
     "Accurate wing/rank detail, colour-fast embroidery or metal finish.",
-    "Sold individually or as a set — ask us on WhatsApp for bulk badge orders.",
+    "Supplied in bulk sets, sized and coordinated for your unit or institution.",
   ],
   Footwear: [
     "Reinforced sole built for parade ground and daily training use.",

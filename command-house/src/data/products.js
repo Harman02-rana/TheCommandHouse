@@ -8,6 +8,9 @@ export const BRAND = {
   address: "Shop No. 12, Cantt Road, Your City, State — 000000", // TODO: replace with real address
   // TODO: add handles only for platforms that will actually be used, e.g. { instagram: "https://instagram.com/..." }
   social: {},
+  // Bulk/institutional orders only — no single-unit retail. TODO: confirm the
+  // real minimum with the client; 20 is a placeholder starting point.
+  minOrderQty: 20,
 };
 
 export const categories = [

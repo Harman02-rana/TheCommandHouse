@@ -39,7 +39,7 @@ export default function CompleteKit({ category }) {
       </div>
 
       <a href="#products" className="kit-cta" onClick={scrollToGrid}>
-        Shop Complete Kit <span aria-hidden="true">&rarr;</span>
+        View Complete Kit <span aria-hidden="true">&rarr;</span>
       </a>
     </section>
   );

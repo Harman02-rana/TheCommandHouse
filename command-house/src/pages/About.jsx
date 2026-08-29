@@ -39,8 +39,8 @@ const WHY_US = [
     desc: "From tracksuits to institutional apparel, we provide customization options to help represent your institution.",
   },
   {
-    title: "Single & Bulk Orders",
-    desc: "Whether you need one set or a larger institutional order, we aim to make ordering straightforward.",
+    title: "Bulk Orders Only",
+    desc: `We work exclusively with bulk and institutional orders (minimum ${BRAND.minOrderQty} units), so every order gets coordinated sizing and dedicated attention.`,
   },
   {
     title: "Reliable Service",
@@ -88,9 +88,9 @@ export default function About() {
             receiving them on time.
           </p>
           <p>
-            Whether you need a single set for a cadet or a bulk order for an
-            institution, we focus on providing products that are
-            comfortable, durable and suitable for their intended use.
+            We work exclusively with bulk and institutional orders — camps,
+            schools, colleges and organizations — focusing on products that
+            are comfortable, durable and suitable for their intended use.
           </p>
 
           <h2>What We Offer</h2>

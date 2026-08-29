@@ -1,25 +1,28 @@
 import { useEffect, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
-import { getItem } from "../data/products";
+import { getItem, BRAND } from "../data/products";
 import { getGroupDetails, getGroupCare } from "../data/productDetails";
 import { waLink } from "../components/WhatsAppButton";
 import PlaceholderImage from "../components/PlaceholderImage";
 import ProductGlyph from "../components/ProductGlyph";
 import ProductCard from "../components/ProductCard";
 import TrustStrip from "../components/TrustStrip";
+import { HeartIcon } from "../components/Icon";
+import { useWishlist } from "../context/WishlistContext";
 
 export default function ProductDetailPage() {
   const { categoryId, slug } = useParams();
   const found = getItem(categoryId, slug);
+  const { wishlist, toggle: toggleWishlist } = useWishlist();
 
   const [selectedSize, setSelectedSize] = useState(found?.item.sizes?.[0] ?? null);
-  const [qty, setQty] = useState(1);
+  const [qty, setQty] = useState(BRAND.minOrderQty);
   const [tab, setTab] = useState("details");
 
   useEffect(() => {
     window.scrollTo(0, 0);
     setSelectedSize(found?.item.sizes?.[0] ?? null);
-    setQty(1);
+    setQty(BRAND.minOrderQty);
     setTab("details");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [categoryId, slug]);
@@ -27,13 +30,15 @@ export default function ProductDetailPage() {
   if (!found) return <Navigate to="/" replace />;
 
   const { item, category } = found;
+  const wishKey = `${categoryId}/${slug}`;
+  const saved = wishlist.has(wishKey);
 
   const related = category.items.filter((i) => i.name !== item.name).slice(0, 4);
 
   const messageParts = [
-    `Hi, I am interested in ${item.name} (${category.name}).`,
+    `Hi, I'd like a bulk quote for ${item.name} (${category.name}).`,
     selectedSize ? `Size: ${selectedSize}.` : null,
-    qty > 1 ? `Quantity: ${qty}.` : null,
+    `Quantity: ${qty}.`,
     "Please share more details.",
   ].filter(Boolean);
 
@@ -64,8 +69,9 @@ export default function ProductDetailPage() {
               {item.gender && item.gender !== "Unisex" ? ` · ${item.gender}` : ""}
             </span>
             <h1 className="pdp-name">{item.name}</h1>
-            <span className="pdp-price">Enquire for Price</span>
+            <span className="pdp-price">Bulk Pricing on Request</span>
             <p className="pdp-desc">{item.desc}</p>
+            <p className="pdp-moq-note">Bulk &amp; institutional orders only — minimum {BRAND.minOrderQty} units per order.</p>
 
             {item.sizes && (
               <div className="pdp-option">
@@ -87,31 +93,46 @@ export default function ProductDetailPage() {
             )}
 
             <div className="pdp-option">
-              <span className="pdp-option-label">Quantity</span>
+              <span className="pdp-option-label">Quantity (min. {BRAND.minOrderQty})</span>
               <div className="pdp-qty">
-                <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Decrease quantity">
+                <button
+                  type="button"
+                  onClick={() => setQty((q) => Math.max(BRAND.minOrderQty, q - 1))}
+                  aria-label="Decrease quantity"
+                >
                   &minus;
                 </button>
                 <span>{qty}</span>
-                <button type="button" onClick={() => setQty((q) => Math.min(99, q + 1))} aria-label="Increase quantity">
+                <button type="button" onClick={() => setQty((q) => Math.min(999, q + 1))} aria-label="Increase quantity">
                   +
                 </button>
               </div>
             </div>
 
-            <a
-              className="btn-wa pdp-cta"
-              href={waLink(messageParts.join(" "))}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Enquire on WhatsApp
-            </a>
+            <div className="pdp-cta-row">
+              <a
+                className="btn-wa pdp-cta"
+                href={waLink(messageParts.join(" "))}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Request Bulk Quote
+              </a>
+              <button
+                type="button"
+                className={`pdp-wishlist-btn ${saved ? "active" : ""}`}
+                aria-pressed={saved}
+                onClick={() => toggleWishlist(wishKey)}
+              >
+                <HeartIcon size={16} filled={saved} />
+                {saved ? "Saved" : "Wishlist"}
+              </button>
+            </div>
 
             <ul className="pdp-trust-list">
               <li>Regulation-standard fit and finish</li>
               <li>Trusted by camps, schools and units for bulk orders</li>
-              <li>Sizing help and exchanges — just ask on WhatsApp</li>
+              <li>Coordinated size breakdowns and exchanges — just ask on WhatsApp</li>
             </ul>
           </div>
         </div>
