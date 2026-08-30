@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { searchSite } from "../data/products";
+import { CategoryGlyph } from "./ProductGlyph";
+import { SearchIcon } from "./Icon";
 
 export default function SearchBar({ onNavigate }) {
   const [query, setQuery] = useState("");
@@ -69,7 +71,9 @@ export default function SearchBar({ onNavigate }) {
 
   return (
     <div className="search-box" ref={boxRef}>
-      <span className="search-icon">🔍</span>
+      <span className="search-icon">
+        <SearchIcon size={14} />
+      </span>
       <input
         type="text"
         placeholder="Search products..."
@@ -97,7 +101,9 @@ export default function SearchBar({ onNavigate }) {
                   onMouseEnter={() => setActiveIndex(i)}
                   onClick={() => goToResult(entry)}
                 >
-                  <span className="search-result-icon">{entry.icon}</span>
+                  <span className="search-result-icon">
+                    <CategoryGlyph categoryId={entry.categoryId} size={18} />
+                  </span>
                   <span className="search-result-text">
                     <strong>{entry.name}</strong>
                     <span className="search-result-cat">

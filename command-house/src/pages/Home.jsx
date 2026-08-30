@@ -1,4 +1,5 @@
 import HeroCarousel from "../components/HeroCarousel";
+import CategoryTiles from "../components/CategoryTiles";
 import ProductsCarousel from "../components/ProductsCarousel";
 import DealsCarousel from "../components/DealsCarousel";
 import VisionSection from "../components/VisionSection";
@@ -13,6 +14,7 @@ export default function Home() {
   return (
     <>
       <HeroCarousel onExplore={scrollToProducts} />
+      <CategoryTiles />
       <ProductsCarousel />
       <DealsCarousel />
       <VisionSection />

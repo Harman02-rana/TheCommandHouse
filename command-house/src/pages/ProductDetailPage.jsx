@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { getItem, BRAND } from "../data/products";
-import { getGroupDetails, getGroupCare } from "../data/productDetails";
+import { getGroupDetails, getGroupCare, getCustomizationNote } from "../data/productDetails";
 import { getProductImages } from "../data/productImages";
 import { waLink } from "../components/WhatsAppButton";
 import PlaceholderImage from "../components/PlaceholderImage";
@@ -36,6 +36,10 @@ export default function ProductDetailPage() {
   const wishKey = `${categoryId}/${slug}`;
   const saved = wishlist.has(wishKey);
   const images = getProductImages(categoryId, slug);
+  const customizationNote = getCustomizationNote(item);
+  const metaParts = [category.name, item.group, item.gender && item.gender !== "Unisex" ? item.gender : null].filter(
+    Boolean
+  );
 
   const related = category.items.filter((i) => i.name !== item.name).slice(0, 4);
 
@@ -59,7 +63,7 @@ export default function ProductDetailPage() {
       <section className="pdp-section">
         <div className="pdp-grid">
           <div className="pdp-gallery-col">
-            <div className="pdp-gallery">
+            <div className={`pdp-gallery ${images.length > 0 ? "pdp-gallery-zoomable" : ""}`}>
               {images.length > 0 ? (
                 <img src={images[activeImage]} alt={item.name} className="pdp-gallery-image ph-image" />
               ) : (
@@ -90,14 +94,18 @@ export default function ProductDetailPage() {
           </div>
 
           <div className="pdp-info">
-            <span className="pdp-group">
-              {item.group}
-              {item.gender && item.gender !== "Unisex" ? ` · ${item.gender}` : ""}
-            </span>
+            <span className="pdp-group">{metaParts.join(" · ")}</span>
             <h1 className="pdp-name">{item.name}</h1>
             <span className="pdp-price">Bulk Pricing on Request</span>
             <p className="pdp-desc">{item.desc}</p>
             <p className="pdp-moq-note">Bulk &amp; institutional orders only — minimum {BRAND.minOrderQty} units per order.</p>
+
+            {customizationNote && (
+              <div className="pdp-option pdp-customization">
+                <span className="pdp-option-label">Customization</span>
+                <p>{customizationNote}</p>
+              </div>
+            )}
 
             {item.sizes && (
               <div className="pdp-option">

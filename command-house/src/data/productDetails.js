@@ -66,3 +66,19 @@ export function getGroupDetails(item) {
 export function getGroupCare(item) {
   return item.care || GROUP_CARE[item.group] || FALLBACK_CARE;
 }
+
+// Customization is only shown on the PDP where the catalog data already
+// says an item supports it (Blazer's "crest option", the jersey/tie set's
+// "house colours available", etc. — see each item's own `desc` in
+// products.js) — keyed by item name so nothing is claimed for products
+// that were never described as customizable. Add a `customization` field
+// directly on an item in products.js to override/extend this.
+const ITEM_CUSTOMIZATION_NOTES = {
+  Blazer: "Institution crest can be added on bulk orders.",
+  "Tie & Belt Set": "Available in house colours for bulk/institutional orders.",
+  "Sports T-Shirt / Jersey": "House/team colours available on bulk orders.",
+};
+
+export function getCustomizationNote(item) {
+  return item.customization || ITEM_CUSTOMIZATION_NOTES[item.name] || null;
+}

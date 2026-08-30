@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { heroSlides, heroTrustPoints } from "../data/hero";
+import { heroContent, heroSlides, heroTrustPoints } from "../data/hero";
 import PlaceholderImage from "./PlaceholderImage";
+import WhatsAppButton from "./WhatsAppButton";
 
 const AUTOPLAY_MS = 5500;
 
@@ -49,9 +49,8 @@ function TrustIcon({ type }) {
   }
 }
 
-export default function HeroCarousel() {
+export default function HeroCarousel({ onExplore }) {
   const [index, setIndex] = useState(0);
-  const navigate = useNavigate();
   const touchStartX = useRef(null);
   const timerRef = useRef(null);
 
@@ -94,6 +93,8 @@ export default function HeroCarousel() {
     touchStartX.current = null;
   };
 
+  const story = heroSlides[index];
+
   return (
     <section className="hero-wrap" onMouseEnter={pauseAutoplay} onMouseLeave={startAutoplay}>
       <div
@@ -112,41 +113,45 @@ export default function HeroCarousel() {
               className="hero-slide-image"
             />
             <div className="hero-slide-scrim" aria-hidden="true" />
-
-            <div className="hero-slide-content">
-              <span className="hero-eyebrow">{slide.eyebrow}</span>
-              <h1 className="hero-title">
-                {slide.title.map((line) => (
-                  <span className="hero-title-line" key={line}>
-                    {line}
-                  </span>
-                ))}
-              </h1>
-              <p className="hero-desc">{slide.description}</p>
-
-              <blockquote className="hero-quote">
-                <p>&ldquo;{slide.quote}&rdquo;</p>
-                <footer>
-                  <span className="hero-quote-name">{slide.name}</span>
-                  <span className="hero-quote-event">{slide.event}</span>
-                </footer>
-              </blockquote>
-
-              <button
-                type="button"
-                className="btn-outline-gold hero-cta"
-                onClick={() => navigate(`/category/${slide.categoryId}`)}
-              >
-                {slide.cta} <span aria-hidden="true">&rarr;</span>
-              </button>
-            </div>
           </div>
         ))}
 
-        <button type="button" className="hero-arrow hero-arrow-prev" onClick={prev} aria-label="Previous slide">
+        {/* Headline, description and CTAs are fixed — they sit on top of
+            whichever slide is active and don't re-animate on rotation, only
+            the photo behind them and the cadet story below change. */}
+        <div className="hero-slide-content">
+          <span className="hero-eyebrow">{heroContent.eyebrow}</span>
+          <h1 className="hero-title">
+            {heroContent.title.map((line) => (
+              <span className="hero-title-line" key={line}>
+                {line}
+              </span>
+            ))}
+          </h1>
+          <p className="hero-desc">{heroContent.description}</p>
+
+          <blockquote className="hero-story" key={index}>
+            <p>&ldquo;{story.quote}&rdquo;</p>
+            <footer>
+              <span className="hero-story-name">{story.name}</span>
+              <span className="hero-story-event">{story.event}</span>
+            </footer>
+          </blockquote>
+
+          <div className="hero-cta-row">
+            <button type="button" className="btn-outline-gold hero-cta" onClick={onExplore}>
+              Explore Collection <span aria-hidden="true">&rarr;</span>
+            </button>
+            <WhatsAppButton message="Hi! I'd like to enquire about NCC uniforms, tracksuits and customised apparel.">
+              Enquire on WhatsApp
+            </WhatsAppButton>
+          </div>
+        </div>
+
+        <button type="button" className="hero-arrow hero-arrow-prev" onClick={prev} aria-label="Previous cadet story">
           &lsaquo;
         </button>
-        <button type="button" className="hero-arrow hero-arrow-next" onClick={next} aria-label="Next slide">
+        <button type="button" className="hero-arrow hero-arrow-next" onClick={next} aria-label="Next cadet story">
           &rsaquo;
         </button>
 
@@ -157,7 +162,7 @@ export default function HeroCarousel() {
               key={slide.name + i}
               className={`hero-dot ${i === index ? "active" : ""}`}
               onClick={() => goTo(i)}
-              aria-label={`Go to slide ${i + 1}`}
+              aria-label={`Go to cadet story ${i + 1}`}
             />
           ))}
         </div>

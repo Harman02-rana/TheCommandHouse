@@ -2,6 +2,7 @@ import { useState } from "react";
 import { NavLink, Link } from "react-router-dom";
 import { categories, BRAND } from "../data/products";
 import { HeartIcon } from "./Icon";
+import SearchBar from "./SearchBar";
 import { useWishlist } from "../context/WishlistContext";
 
 // Suggested subcategory labels for the header dropdowns.
@@ -49,6 +50,10 @@ export default function Navbar() {
             ))}
           </nav>
 
+          <div className="nav-search-desktop">
+            <SearchBar onNavigate={closeMobile} />
+          </div>
+
           <Link to="/wishlist" className={`nav-wishlist ${wishlist.size ? "active" : ""}`} aria-label={`Wishlist${wishlist.size ? `, ${wishlist.size} saved` : ""}`} onClick={closeMobile}>
             <HeartIcon size={19} filled={wishlist.size > 0} />
             {wishlist.size > 0 && <span className="nav-wishlist-count">{wishlist.size}</span>}
@@ -69,6 +74,10 @@ export default function Navbar() {
       </div>
 
       <nav className={`nav-mobile ${mobileOpen ? "open" : ""}`} aria-label="Mobile">
+        <div className="nav-mobile-search">
+          <SearchBar onNavigate={closeMobile} />
+        </div>
+
         {categories.map((c) => (
           <div className="nav-mobile-item" key={c.id}>
             <div className="nav-mobile-row">

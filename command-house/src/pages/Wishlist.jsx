@@ -18,6 +18,9 @@ export default function Wishlist() {
       return found ? { ...found, categoryId } : null;
     })
     .filter(Boolean);
+  // Wishlist can mix items from different categories, so unlike a single
+  // category page (where the header already says which category you're in)
+  // each card needs its own category label — see ProductCard's categoryName.
 
   return (
     <>
@@ -32,8 +35,13 @@ export default function Wishlist() {
       <section className="cat-products-section">
         {items.length > 0 ? (
           <div className="pgrid">
-            {items.map(({ item, categoryId }) => (
-              <ProductCard key={`${categoryId}/${item.name}`} item={item} categoryId={categoryId} />
+            {items.map(({ item, category, categoryId }) => (
+              <ProductCard
+                key={`${categoryId}/${item.name}`}
+                item={item}
+                categoryId={categoryId}
+                categoryName={category.name}
+              />
             ))}
           </div>
         ) : (
