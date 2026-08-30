@@ -65,7 +65,13 @@ export default function ProductDetailPage() {
           <div className="pdp-gallery-col">
             <div className={`pdp-gallery ${images.length > 0 ? "pdp-gallery-zoomable" : ""}`}>
               {images.length > 0 ? (
-                <img src={images[activeImage]} alt={item.name} className="pdp-gallery-image ph-image" />
+                <img
+                  src={images[activeImage]}
+                  alt={item.name}
+                  className="pdp-gallery-image ph-image"
+                  loading="eager"
+                  fetchPriority="high"
+                />
               ) : (
                 <PlaceholderImage
                   alt={item.name}
@@ -86,7 +92,7 @@ export default function ProductDetailPage() {
                     onClick={() => setActiveImage(i)}
                     aria-label={`Photo ${i + 1}`}
                   >
-                    <img src={src} alt="" />
+                    <img src={src} alt="" loading="lazy" />
                   </button>
                 ))}
               </div>

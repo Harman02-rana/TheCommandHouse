@@ -2,12 +2,17 @@ import { Link } from "react-router-dom";
 import PlaceholderImage from "./PlaceholderImage";
 import ProductGlyph from "./ProductGlyph";
 import { HeartIcon } from "./Icon";
+import WhatsAppIcon from "./WhatsAppIcon";
+import { waLink } from "./WhatsAppButton";
 import { slugify } from "../data/products";
 import { useWishlist } from "../context/WishlistContext";
 
 // Minimal, image-first ecommerce card. The whole image+body surface links
-// to the product's PDP (/product/:categoryId/:slug); the WhatsApp enquiry
-// itself now happens from that page.
+// to the product's PDP (/product/:categoryId/:slug), where the full bulk
+// enquiry flow (size/quantity) lives. The small WhatsApp badge is a
+// one-click shortcut straight from the grid for a quick "tell me more" —
+// every product needs a reachable enquiry action, not just the ones a
+// customer clicks through to the PDP for.
 export default function ProductCard({ item, categoryId, categoryName }) {
   const { wishlist, toggle } = useWishlist();
   const wishKey = `${categoryId}/${slugify(item.name)}`;
@@ -61,6 +66,16 @@ export default function ProductCard({ item, categoryId, categoryName }) {
       >
         <HeartIcon size={16} filled={saved} />
       </button>
+
+      <a
+        className="pcard-enquire"
+        href={waLink(`Hi, I'm interested in ${item.name}. Please share more details.`)}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Enquire about ${item.name} on WhatsApp`}
+      >
+        <WhatsAppIcon size={15} />
+      </a>
     </article>
   );
 }
