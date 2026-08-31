@@ -1,6 +1,7 @@
 import { BRAND } from "../data/products";
 import { CategoryGlyph } from "./ProductGlyph";
 import WhatsAppIcon from "./WhatsAppIcon";
+import { useReveal } from "../hooks/useReveal";
 
 // Reuses existing icon components (CategoryGlyph, WhatsAppIcon) plus the
 // same inline SVG paths already used elsewhere for these exact concepts —
@@ -67,8 +68,9 @@ const REASONS = [
 ];
 
 export default function WhySection() {
+  const { ref, visible } = useReveal();
   return (
-    <section className="why-section">
+    <section ref={ref} className={`why-section reveal${visible ? " reveal-visible" : ""}`}>
       <div className="why-header">
         <span className="why-eyebrow">The Command House Difference</span>
         <h2>Why The Command House</h2>

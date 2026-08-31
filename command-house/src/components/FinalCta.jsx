@@ -1,9 +1,11 @@
 import { waLink } from "./WhatsAppButton";
 import WhatsAppIcon from "./WhatsAppIcon";
+import { useReveal } from "../hooks/useReveal";
 
 export default function FinalCta() {
+  const { ref, visible } = useReveal();
   return (
-    <section className="cta-section">
+    <section ref={ref} className={`cta-section reveal${visible ? " reveal-visible" : ""}`}>
       <span className="cta-eyebrow">Ready When You Are</span>
       <h2>Need NCC uniforms, formal wear or sports kits in bulk?</h2>
       <p>Bulk &amp; institutional orders only. Let's talk on WhatsApp.</p>

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { categories, BRAND } from "../data/products";
 import WhatsAppIcon from "./WhatsAppIcon";
+import { waLink } from "./WhatsAppButton";
 import { MailIcon, PinIcon } from "./Icon";
 
 export default function Footer() {
@@ -12,11 +13,7 @@ export default function Footer() {
             <img src="/CH.jpeg" alt="The Command House" className="brand-mark" />
             <span className="brand-name">{BRAND.name}</span>
           </div>
-          <p className="footer-tagline">{BRAND.tagline}</p>
-          <p className="footer-desc">
-            The Command House is the name cadets, students and institutions
-            turn to for NCC uniforms, formal wear and sports kits.
-          </p>
+          <p className="footer-desc">NCC uniforms, formal wear and sports kits.</p>
         </div>
 
         <div className="footer-col">
@@ -42,11 +39,20 @@ export default function Footer() {
         <div className="footer-col">
           <h4>Get in Touch</h4>
           <ul className="contact-list">
-            <li className="contact-list-wa">
-              <WhatsAppIcon size={15} /> WhatsApp: {BRAND.phone}
+            <li>
+              <a
+                className="contact-list-wa"
+                href={waLink("Hi! I'd like to know more about The Command House.")}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <WhatsAppIcon size={15} /> WhatsApp: {BRAND.phone}
+              </a>
             </li>
-            <li className="contact-list-wa">
-              <MailIcon size={15} /> {BRAND.email}
+            <li>
+              <a className="contact-list-wa" href={`mailto:${BRAND.email}`}>
+                <MailIcon size={15} /> {BRAND.email}
+              </a>
             </li>
             <li className="contact-list-wa">
               <PinIcon size={15} /> {BRAND.address}
@@ -74,7 +80,7 @@ export default function Footer() {
       </div>
 
       <div className="footer-bottom">
-        &copy; {new Date().getFullYear()} {BRAND.name}. All Rights Reserved.
+        &copy; {new Date().getFullYear()} {BRAND.name}
       </div>
     </footer>
   );

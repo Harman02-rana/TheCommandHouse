@@ -1,5 +1,6 @@
 import WhatsAppButton from "./WhatsAppButton";
 import WhatsAppIcon from "./WhatsAppIcon";
+import { useReveal } from "../hooks/useReveal";
 
 function StepIcon({ type }) {
   const common = {
@@ -67,8 +68,9 @@ const STEPS = [
 ];
 
 export default function CustomizeKitSection() {
+  const { ref, visible } = useReveal();
   return (
-    <section className="custom-kit-section">
+    <section ref={ref} className={`custom-kit-section reveal${visible ? " reveal-visible" : ""}`}>
       <div className="custom-kit-header">
         <span className="custom-kit-eyebrow">Custom Orders</span>
         <h2>Customize Your Kit</h2>

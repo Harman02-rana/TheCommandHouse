@@ -3,10 +3,12 @@ import PlaceholderImage from "./PlaceholderImage";
 import WhatsAppIcon from "./WhatsAppIcon";
 import { waLink } from "./WhatsAppButton";
 import { categoryTiles } from "../data/categoryTiles";
+import { useReveal } from "../hooks/useReveal";
 
 export default function CategoryTiles() {
+  const { ref, visible } = useReveal();
   return (
-    <section className="cat-tiles-section">
+    <section ref={ref} className={`cat-tiles-section reveal${visible ? " reveal-visible" : ""}`}>
       <div className="cat-tiles-header">
         <span className="cat-tiles-eyebrow">Shop By Category</span>
         <h2>Browse the Full Range</h2>

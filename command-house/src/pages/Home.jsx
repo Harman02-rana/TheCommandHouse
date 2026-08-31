@@ -4,6 +4,7 @@ import ProductsCarousel from "../components/ProductsCarousel";
 import CustomizeKitSection from "../components/CustomizeKitSection";
 import DealsCarousel from "../components/DealsCarousel";
 import WhySection from "../components/WhySection";
+import Testimonials from "../components/Testimonials";
 import VisionSection from "../components/VisionSection";
 import CeoSection from "../components/CeoSection";
 import FinalCta from "../components/FinalCta";
@@ -20,10 +21,11 @@ export default function Home() {
       <ProductsCarousel />
       <CustomizeKitSection />
       <DealsCarousel />
-      <WhySection />
       <VisionSection />
       <CeoSection />
       <FinalCta />
+      <Testimonials />
+      <WhySection />
     </>
   );
 }

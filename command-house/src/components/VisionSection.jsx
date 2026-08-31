@@ -1,10 +1,12 @@
 import PlaceholderImage from "./PlaceholderImage";
+import { useReveal } from "../hooks/useReveal";
 
 const VISION_PHOTO = "/vision-photo.jpg";
 
 export default function VisionSection() {
+  const { ref, visible } = useReveal();
   return (
-    <section className="vision-section">
+    <section ref={ref} className={`vision-section reveal${visible ? " reveal-visible" : ""}`}>
       <div className="vision-grid">
         <div className="vision-photo-box">
           <PlaceholderImage

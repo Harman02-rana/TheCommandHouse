@@ -1,5 +1,6 @@
 import { ceo, ceoBadges } from "../data/ceo";
 import PlaceholderImage from "./PlaceholderImage";
+import { useReveal } from "../hooks/useReveal";
 
 function CeoBadgeIcon({ type }) {
   const common = {
@@ -49,8 +50,9 @@ function CeoBadgeIcon({ type }) {
 }
 
 export default function CeoSection() {
+  const { ref, visible } = useReveal();
   return (
-    <section className="ceo-section">
+    <section ref={ref} className={`ceo-section reveal${visible ? " reveal-visible" : ""}`}>
       <div className="ceo-grid">
         <div className="ceo-content">
           <span className="ceo-number" aria-hidden="true">01</span>

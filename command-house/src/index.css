@@ -54,9 +54,40 @@ button, input, select, textarea {
   font-family: inherit;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 html, body {
   margin: 0;
   padding: 0;
+}
+
+/* Scroll-triggered entrance for homepage sections (see useReveal) — same
+   fade/slide language as hero-content-in, just triggered on intersection
+   instead of mount. Plays once; .reveal-visible is never removed. */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.reveal.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 body {
@@ -2076,18 +2107,134 @@ section {
   }
 }
 
+/* ---------- Testimonials ---------- */
+/* Hidden entirely while data/testimonials.js is empty (see Testimonials.jsx)
+   — styled here so real quotes can be dropped in later with zero further
+   CSS work. Sits between .cta-section and .why-section when present. */
+
+.testimonials-section {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 60px 0;
+  background: var(--bg);
+  border-top: 1px solid var(--navbar-border);
+}
+
+.testimonials-header {
+  max-width: 640px;
+  margin: 0 auto 36px;
+  padding: 0 32px;
+  text-align: center;
+}
+
+.testimonials-eyebrow {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.testimonials-header h2 {
+  color: var(--offwhite);
+  font-size: 30px;
+  margin: 0;
+}
+
+.testimonials-grid {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.testimonial-card {
+  margin: 0;
+  padding: 28px 24px 24px;
+  background: var(--navbar-bg-alt);
+  border: 1px solid var(--navbar-border);
+  border-radius: var(--radius-md);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.testimonial-card:hover {
+  border-color: var(--gold-soft);
+  transform: translateY(-4px);
+}
+
+.testimonial-mark {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 40px;
+  line-height: 1;
+  color: var(--gold-soft);
+  margin-bottom: 4px;
+}
+
+.testimonial-card p {
+  color: var(--offwhite-dim);
+  font-size: 14px;
+  line-height: 1.65;
+  margin: 0 0 18px;
+}
+
+.testimonial-card footer {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.testimonial-name {
+  color: var(--offwhite);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.testimonial-role {
+  color: var(--offwhite-dim);
+  font-size: 12px;
+}
+
+@media (max-width: 900px) {
+  .testimonials-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .testimonials-section {
+    padding: 44px 0;
+  }
+
+  .testimonials-header {
+    padding: 0 20px;
+    margin-bottom: 28px;
+  }
+
+  .testimonials-grid {
+    grid-template-columns: 1fr;
+    padding: 0 20px;
+  }
+}
+
 /* ---------- Why The Command House ---------- */
-/* No explicit background — sits between .deals-section and .vision-section,
-   both of which already border correctly (.deals-section is plain --bg
-   like this section, .vision-section supplies its own border-top for the
-   one real background change) — matches the site's rule of one border per
-   actual colour transition, not one per section. */
+/* Closing trust section — sits directly above the footer, so it's the last
+   word before the page ends. Alt-dark band + bordered cards (same language
+   as .custom-kit-step) rather than the old borderless/floating treatment,
+   to read as a deliberate "why trust us" close rather than filler. */
 
 .why-section {
   width: 100%;
   max-width: none;
   margin: 0;
-  padding: 56px 0 60px;
+  padding: 56px 0 64px;
+  background: var(--navbar-bg-alt);
+  border-top: 1px solid var(--navbar-border);
 }
 
 .why-header {
@@ -2127,6 +2274,16 @@ section {
   flex-direction: column;
   align-items: center;
   text-align: center;
+  padding: 28px 22px;
+  background: var(--navbar-bg);
+  border: 1px solid var(--navbar-border);
+  border-radius: var(--radius-md);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.why-card:hover {
+  border-color: var(--gold-soft);
+  transform: translateY(-4px);
 }
 
 .why-icon {
@@ -3034,6 +3191,11 @@ section {
 
 .pcard {
   position: relative;
+  transition: transform 0.2s ease;
+}
+
+.pcard:hover {
+  transform: translateY(-4px);
 }
 
 .pcard-link {
@@ -4140,24 +4302,21 @@ section {
 }
 
 .footer-brand {
-  margin-bottom: 10px;
-}
-
-.footer-tagline {
-  font-style: italic;
-  color: var(--orange);
-  font-size: 13px;
   margin-bottom: 12px;
 }
 
 .footer-desc {
   font-size: 13px;
   color: #a89f92;
+  max-width: 260px;
 }
 
 .footer-col h4 {
-  color: #fff;
-  font-size: 14px;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
   margin-bottom: 16px;
 }
 
@@ -4176,7 +4335,7 @@ section {
 }
 
 .footer-col a:hover {
-  color: var(--orange);
+  color: var(--gold);
 }
 
 .contact-list li {
@@ -4286,6 +4445,19 @@ section {
   .nav-toggle {
     display: flex;
   }
+
+  /* Larger tap area without changing the visible icon size — padding is
+     offset by a matching negative margin so layout position is unchanged. */
+  .nav-wishlist {
+    padding: 8px;
+    margin: -8px;
+  }
+
+  .pcard-wishlist,
+  .pcard-enquire {
+    width: 38px;
+    height: 38px;
+  }
 }
 
 @media (max-width: 720px) {
@@ -4362,20 +4534,12 @@ section {
     justify-content: center;
   }
 
+  /* Arrows sat at a fixed top offset that collided with the heading on
+     longer slide copy (obscured letters/eyebrow at 375-430px). Swipe and
+     the dots already cover navigation on touch devices, so hide them
+     instead of chasing a position that only works for some slide text. */
   .hero-arrow {
-    top: 76px;
-    transform: none;
-    width: 34px;
-    height: 34px;
-    font-size: 17px;
-  }
-
-  .hero-arrow-prev {
-    left: 10px;
-  }
-
-  .hero-arrow-next {
-    right: 10px;
+    display: none;
   }
 
   .hero-info-strip {
@@ -4492,5 +4656,42 @@ section {
 
   .footer-inner {
     grid-template-columns: 1fr;
+    padding: 40px 20px 24px;
+    gap: 36px;
+  }
+
+  .footer-desc {
+    max-width: none;
+  }
+
+  .footer-bottom {
+    padding: 16px 20px;
+  }
+}
+
+/* Below ~360px the brand wordmark (even at its 720px-breakpoint size) no
+   longer fits next to the wishlist/menu icons and pushes the menu button
+   off-screen — causes horizontal overflow on 320px devices specifically. */
+@media (max-width: 360px) {
+  .navbar-inner {
+    padding: 0 14px;
+  }
+
+  .brand {
+    gap: 8px;
+  }
+
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+  }
+
+  .brand-name {
+    font-size: 11px;
+    letter-spacing: 0.6px;
+  }
+
+  .nav-right {
+    gap: 10px;
   }
 }
