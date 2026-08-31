@@ -75,6 +75,7 @@ export default function CategoryPage() {
       <section className="cat-header">
         <span className="cat-header-eyebrow">{category.name}</span>
         <h1 className="cat-header-title">{category.fullName}</h1>
+        <p className="cat-header-desc">{category.description}</p>
         <span className="cat-header-count">{category.items.length} Products</span>
       </section>
 

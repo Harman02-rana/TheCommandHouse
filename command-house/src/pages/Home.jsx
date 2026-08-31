@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import HeroCarousel from "../components/HeroCarousel";
 import CategoryTiles from "../components/CategoryTiles";
 import ProductsCarousel from "../components/ProductsCarousel";
@@ -8,14 +9,49 @@ import Testimonials from "../components/Testimonials";
 import VisionSection from "../components/VisionSection";
 import CeoSection from "../components/CeoSection";
 import FinalCta from "../components/FinalCta";
-import { useSEO } from "../hooks/useSEO";
+import { useSEO, SITE_URL, SITE_NAME } from "../hooks/useSEO";
+import { BRAND } from "../data/products";
 
 export default function Home() {
+  // Static per load — memoized so the object identity is stable and the
+  // SEO effect's dependency array doesn't treat it as "changed" every render.
+  const jsonLd = useMemo(
+    () => [
+      {
+        "@type": "Organization",
+        name: SITE_NAME,
+        url: `${SITE_URL}/`,
+        logo: `${SITE_URL}/CH.jpeg`,
+        contactPoint: [
+          {
+            "@type": "ContactPoint",
+            contactType: "customer service",
+            telephone: BRAND.phone,
+            email: BRAND.email,
+            areaServed: "IN",
+          },
+        ],
+      },
+      {
+        "@type": "WebSite",
+        name: SITE_NAME,
+        url: `${SITE_URL}/`,
+        potentialAction: {
+          "@type": "SearchAction",
+          target: `${SITE_URL}/search?q={search_term_string}`,
+          "query-input": "required name=search_term_string",
+        },
+      },
+    ],
+    []
+  );
+
   useSEO({
-    title: "The Command House | NCC Uniforms, Tracksuits & Customized Apparel",
+    title: "The Command House | NCC Uniforms, Tracksuits & Accessories",
     description:
-      "The Command House supplies NCC uniforms, NCC tracksuits and customized apparel and accessories in bulk for cadets, schools and institutions. Enquire on WhatsApp.",
+      "The Command House supplies NCC uniforms, tracksuits, accessories and customised apparel for cadets, schools and institutions, with bulk order support.",
     path: "/",
+    jsonLd,
   });
 
   const scrollToProducts = () => {

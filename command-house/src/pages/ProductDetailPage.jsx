@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { getItem, BRAND } from "../data/products";
 import { getGroupDetails, getGroupCare, getCustomizationNote } from "../data/productDetails";
@@ -10,7 +10,7 @@ import ProductCard from "../components/ProductCard";
 import TrustStrip from "../components/TrustStrip";
 import { HeartIcon } from "../components/Icon";
 import { useWishlist } from "../context/WishlistContext";
-import { useSEO } from "../hooks/useSEO";
+import { useSEO, SITE_URL, SITE_NAME } from "../hooks/useSEO";
 
 export default function ProductDetailPage() {
   const { categoryId, slug } = useParams();
@@ -31,12 +31,36 @@ export default function ProductDetailPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [categoryId, slug]);
 
+  const images = found ? getProductImages(categoryId, slug) : [];
+
+  // Product structured data from real catalog fields only — no price (bulk
+  // pricing isn't public) and no aggregateRating/review (none exist). An
+  // Offer without a price would be invalid anyway, so `offers` is omitted
+  // entirely rather than filled with a placeholder.
+  const jsonLd = useMemo(() => {
+    if (!found) return undefined;
+    return {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      name: found.item.name,
+      description: found.item.desc,
+      category: found.category.fullName,
+      brand: { "@type": "Brand", name: SITE_NAME },
+      url: `${SITE_URL}/product/${categoryId}/${slug}`,
+      ...(images.length > 0 && {
+        image: images.map((src) => (src.startsWith("http") ? src : `${SITE_URL}${src}`)),
+      }),
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [found, categoryId, slug, images.length]);
+
   useSEO({
     title: found ? `${found.item.name} | ${found.category.name} | ${BRAND.name}` : undefined,
     description: found
       ? `${found.item.name} — ${found.item.desc} Bulk & institutional orders only, minimum ${BRAND.minOrderQty} units. Enquire with ${BRAND.name} on WhatsApp.`
       : undefined,
     path: found ? `/product/${categoryId}/${slug}` : undefined,
+    jsonLd,
   });
 
   if (!found) return <Navigate to="/" replace />;
@@ -44,7 +68,6 @@ export default function ProductDetailPage() {
   const { item, category } = found;
   const wishKey = `${categoryId}/${slug}`;
   const saved = wishlist.has(wishKey);
-  const images = getProductImages(categoryId, slug);
   const customizationNote = getCustomizationNote(item);
   const metaParts = [category.name, item.group, item.gender && item.gender !== "Unisex" ? item.gender : null].filter(
     Boolean

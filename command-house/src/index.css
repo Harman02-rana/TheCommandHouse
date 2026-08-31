@@ -1349,31 +1349,46 @@ section {
   gap: 10px;
 }
 
-.op-track {
+/* Above the 4-cards-visible breakpoint (see .op-card below), let the row
+   spread across most of the viewport instead of sitting capped at 1280px
+   with large empty margins on wider laptop/desktop screens. Capped at 1800px
+   so cards don't get absurdly wide on ultra-wide monitors. Card width itself
+   needs no separate change — .op-card's flex-basis is already a percentage
+   of this container, so it scales automatically. */
+@media (min-width: 1181px) {
+  .op-slider {
+    max-width: min(94vw, 1800px);
+  }
+}
+
+/* Fixed viewport that clips the sliding track — replaces the old native
+   horizontal scroller. Position is now driven entirely by the track's
+   transform (see ProductsCarousel.jsx), which is what makes a seamless,
+   jump-free infinite loop and autoplay possible. */
+.op-viewport {
   flex: 1;
-  display: flex;
-  gap: 20px;
-  overflow-x: auto;
-  scroll-snap-type: x proximity;
-  padding: 4px 0 8px;
-  scrollbar-width: none;
-  cursor: grab;
-  user-select: none;
+  overflow: hidden;
   min-width: 0;
 }
 
-.op-track::-webkit-scrollbar {
-  display: none;
+.op-track {
+  display: flex;
+  gap: 20px;
+  padding: 4px 0 8px;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+  transition: transform 0.6s ease;
+  will-change: transform;
 }
 
 .op-track.dragging {
   cursor: grabbing;
-  scroll-snap-type: none;
 }
 
 .op-card {
+  position: relative;
   flex: 0 0 calc(25% - 15px);
-  scroll-snap-align: start;
   background: var(--navbar-bg-alt);
   border: 1px solid rgba(201, 162, 39, 0.18);
   border-radius: var(--radius-md);
@@ -1395,15 +1410,23 @@ section {
   flex: 1;
 }
 
-.op-card-image {
+/* ~70% of the card — image area is the dominant element, matching the
+   portrait product-photo ratio used everywhere else on the site (.pcard). */
+.op-card-image-wrap {
+  position: relative;
   aspect-ratio: 4 / 5;
-  height: auto;
+  overflow: hidden;
   flex-shrink: 0;
-  transition: transform 0.4s ease;
+}
+
+.op-card-image {
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
 }
 
 .op-card:hover .op-card-image {
-  transform: scale(1.03);
+  transform: scale(1.04);
 }
 
 .op-card-image.ph-placeholder {
@@ -1417,8 +1440,31 @@ section {
   font-size: 10px;
 }
 
+/* Subtle — a small icon badge rather than a full labelled button, so the
+   card stays clean; same treatment as .pcard-enquire used on catalogue cards. */
+.op-card-enquire {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(8, 7, 6, 0.6);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(2px);
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.op-card-enquire:hover {
+  background: #25d366;
+  transform: scale(1.08);
+}
+
 .op-card-body {
-  padding: 14px 16px 4px;
+  padding: 14px 16px 16px;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -1477,11 +1523,6 @@ section {
   transform: translateX(3px);
 }
 
-.op-card .btn-wa-small {
-  margin: 10px 16px 14px;
-  width: auto;
-}
-
 .op-arrow {
   flex-shrink: 0;
   width: 38px;
@@ -1507,6 +1548,31 @@ section {
   .op-arrow {
     display: flex;
   }
+}
+
+.op-dots {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 22px;
+}
+
+.op-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid var(--gold-soft);
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.2s ease, width 0.2s ease;
+}
+
+.op-dot.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  width: 22px;
+  border-radius: var(--radius-full);
 }
 
 @media (max-width: 1180px) and (min-width: 721px) {
@@ -1535,6 +1601,11 @@ section {
 
   .op-card {
     flex: 0 0 78%;
+  }
+
+  .op-card-enquire {
+    width: 38px;
+    height: 38px;
   }
 }
 
@@ -2686,6 +2757,14 @@ section {
   color: var(--offwhite);
   font-size: 30px;
   margin: 0 0 8px;
+}
+
+.cat-header-desc {
+  max-width: 640px;
+  margin: 0 auto 12px;
+  color: var(--offwhite-dim);
+  font-size: 14px;
+  line-height: 1.6;
 }
 
 .cat-header-count {
