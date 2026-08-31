@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /search
+Disallow: /wishlist
+
+Sitemap: https://thecommandhouse.in/sitemap.xml

@@ -2,8 +2,16 @@ import { useState } from "react";
 import { BRAND } from "../data/products";
 import WhatsAppButton, { waLink } from "../components/WhatsAppButton";
 import { PhoneIcon, MailIcon, PinIcon } from "../components/Icon";
+import { useSEO } from "../hooks/useSEO";
 
 export default function Contact() {
+  useSEO({
+    title: `Contact Us | ${BRAND.name}`,
+    description:
+      "Get in touch with The Command House for NCC uniform, tracksuit and customized apparel bulk order enquiries. Message us directly on WhatsApp.",
+    path: "/contact",
+  });
+
   const [form, setForm] = useState({ name: "", phone: "", message: "" });
 
   const handleChange = (e) => {

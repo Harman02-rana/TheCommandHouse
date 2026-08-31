@@ -10,6 +10,7 @@ import ProductCard from "../components/ProductCard";
 import TrustStrip from "../components/TrustStrip";
 import { HeartIcon } from "../components/Icon";
 import { useWishlist } from "../context/WishlistContext";
+import { useSEO } from "../hooks/useSEO";
 
 export default function ProductDetailPage() {
   const { categoryId, slug } = useParams();
@@ -29,6 +30,14 @@ export default function ProductDetailPage() {
     setActiveImage(0);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [categoryId, slug]);
+
+  useSEO({
+    title: found ? `${found.item.name} | ${found.category.name} | ${BRAND.name}` : undefined,
+    description: found
+      ? `${found.item.name} — ${found.item.desc} Bulk & institutional orders only, minimum ${BRAND.minOrderQty} units. Enquire with ${BRAND.name} on WhatsApp.`
+      : undefined,
+    path: found ? `/product/${categoryId}/${slug}` : undefined,
+  });
 
   if (!found) return <Navigate to="/" replace />;
 
@@ -92,7 +101,7 @@ export default function ProductDetailPage() {
                     onClick={() => setActiveImage(i)}
                     aria-label={`Photo ${i + 1}`}
                   >
-                    <img src={src} alt="" loading="lazy" />
+                    <img src={src} alt={`${item.name} — view ${i + 1}`} loading="lazy" />
                   </button>
                 ))}
               </div>

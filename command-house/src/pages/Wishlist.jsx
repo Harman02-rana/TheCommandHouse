@@ -1,8 +1,9 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { getItem } from "../data/products";
+import { getItem, BRAND } from "../data/products";
 import { useWishlist } from "../context/WishlistContext";
 import ProductCard from "../components/ProductCard";
+import { useSEO } from "../hooks/useSEO";
 
 export default function Wishlist() {
   const { wishlist } = useWishlist();
@@ -10,6 +11,15 @@ export default function Wishlist() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  // Personal, per-visitor state with no unique public content — kept out of
+  // the index (also excluded from sitemap.xml and robots.txt).
+  useSEO({
+    title: `My Wishlist | ${BRAND.name}`,
+    description: `Products you've saved from ${BRAND.name}.`,
+    path: "/wishlist",
+    noindex: true,
+  });
 
   const items = [...wishlist]
     .map((key) => {

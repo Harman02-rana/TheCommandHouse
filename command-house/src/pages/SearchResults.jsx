@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { searchSite } from "../data/products";
+import { searchSite, BRAND } from "../data/products";
 import { CategoryGlyph } from "../components/ProductGlyph";
+import { useSEO } from "../hooks/useSEO";
 
 export default function SearchResults() {
   const [params] = useSearchParams();
@@ -12,6 +13,15 @@ export default function SearchResults() {
     window.scrollTo(0, 0);
     setResults(searchSite(query));
   }, [query]);
+
+  // Dynamic, query-dependent, low-value for organic search — kept out of
+  // the index (also excluded from sitemap.xml and robots.txt).
+  useSEO({
+    title: `Search Results | ${BRAND.name}`,
+    description: `Search products across ${BRAND.name} — NCC uniforms, tracksuits and customized apparel.`,
+    path: "/search",
+    noindex: true,
+  });
 
   return (
     <>

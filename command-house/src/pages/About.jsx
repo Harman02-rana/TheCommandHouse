@@ -1,6 +1,7 @@
 import { BRAND } from "../data/products";
 import WhatsAppButton from "../components/WhatsAppButton";
 import { CategoryGlyph } from "../components/ProductGlyph";
+import { useSEO } from "../hooks/useSEO";
 
 const OFFERINGS = [
   {
@@ -58,6 +59,13 @@ function BulkIcon({ size = 24 }) {
 }
 
 export default function About() {
+  useSEO({
+    title: `About Us | ${BRAND.name}`,
+    description:
+      "The Command House is a dedicated supplier of NCC uniforms, accessories, formal wear, sports kits and customized institutional apparel for cadets, students and institutions.",
+    path: "/about",
+  });
+
   return (
     <>
       <section className="page-hero">

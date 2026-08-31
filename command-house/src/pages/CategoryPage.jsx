@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
 import { useParams, Navigate } from "react-router-dom";
-import { getCategory, getCategoryFacets } from "../data/products";
+import { getCategory, getCategoryFacets, BRAND } from "../data/products";
 import ProductCard from "../components/ProductCard";
 import CategoryToolbar from "../components/CategoryToolbar";
 import CategorySidebar from "../components/CategorySidebar";
 import CompleteKit from "../components/CompleteKit";
 import BulkOrders from "../components/BulkOrders";
 import TrustStrip from "../components/TrustStrip";
+import { useSEO } from "../hooks/useSEO";
 
 const emptyFilters = () => ({ group: new Set(), gender: new Set(), size: new Set() });
 
@@ -39,6 +40,12 @@ export default function CategoryPage() {
     if (sort === "name-desc") items = [...items].sort((a, b) => b.name.localeCompare(a.name));
     return items;
   }, [category, filters, sort]);
+
+  useSEO({
+    title: category ? `${category.fullName} | ${BRAND.name}` : undefined,
+    description: category?.description,
+    path: category ? `/category/${category.id}` : undefined,
+  });
 
   if (!category) return <Navigate to="/" replace />;
 
