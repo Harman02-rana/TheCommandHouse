@@ -6,7 +6,6 @@ import CustomizeKitSection from "../components/CustomizeKitSection";
 import DealsCarousel from "../components/DealsCarousel";
 import WhySection from "../components/WhySection";
 import Testimonials from "../components/Testimonials";
-import VisionSection from "../components/VisionSection";
 import CeoSection from "../components/CeoSection";
 import FinalCta from "../components/FinalCta";
 import { useSEO, SITE_URL, SITE_NAME } from "../hooks/useSEO";
@@ -65,7 +64,6 @@ export default function Home() {
       <ProductsCarousel />
       <CustomizeKitSection />
       <DealsCarousel />
-      <VisionSection />
       <CeoSection />
       <FinalCta />
       <Testimonials />
