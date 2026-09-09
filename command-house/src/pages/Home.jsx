@@ -18,9 +18,12 @@ export default function Home() {
     () => [
       {
         "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
         name: SITE_NAME,
         url: `${SITE_URL}/`,
         logo: `${SITE_URL}/CH.jpeg`,
+        image: `${SITE_URL}/CH.jpeg`,
+        alternateName: "The Command House India",
         contactPoint: [
           {
             "@type": "ContactPoint",
@@ -48,8 +51,9 @@ export default function Home() {
   useSEO({
     title: "The Command House | NCC Uniforms, Tracksuits & Accessories",
     description:
-      "The Command House supplies NCC uniforms, tracksuits, accessories and customised apparel for cadets, schools and institutions, with bulk order support.",
+      "Official site of The Command House (India) — NCC uniforms, tracksuits, accessories and customised apparel for cadets, schools and institutions. Bulk orders only.",
     path: "/",
+    image: "/CH.jpeg",
     jsonLd,
   });
 

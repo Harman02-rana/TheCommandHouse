@@ -9,8 +9,10 @@ export default function LegalPage() {
 
   useSEO({
     title: page ? `${page.title} | ${BRAND.name}` : undefined,
-    description: page?.body,
+    description: page?.description,
     path: page ? `/legal/${slug}` : undefined,
+    image: "/CH.jpeg",
+    noindex: true,
   });
 
   if (!page) return <Navigate to="/" replace />;

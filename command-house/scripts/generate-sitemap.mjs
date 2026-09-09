@@ -1,13 +1,12 @@
-// Regenerates public/sitemap.xml from the real catalog/legal data so it
-// never drifts out of sync with the site's actual routes. Runs as a plain
-// Node script (no Vite) — imports only catalog.js/legal.js, which are kept
-// free of Vite-specific syntax (unlike products.js, see catalog.js) for
-// exactly this reason. Wired in as an npm "prebuild" step.
+// Regenerates public/sitemap.xml from the catalog so it never drifts out of
+// sync with the site's public routes. Runs as a plain Node script (no Vite)
+// — imports catalog.js, which is kept free of Vite-specific syntax (unlike
+// products.js, see catalog.js) for exactly this reason. Wired in as an npm
+// "prebuild" step.
 import { writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 import { rawCategories } from "../src/data/catalog.js";
-import { legalPages } from "../src/data/legal.js";
 
 const SITE_URL = "https://thecommandhouse.in";
 
@@ -35,9 +34,7 @@ for (const category of rawCategories) {
   }
 }
 
-for (const slug of Object.keys(legalPages)) {
-  urls.push({ path: `/legal/${slug}`, priority: "0.3", changefreq: "yearly" });
-}
+// Legal pages are noindexed and omitted so they do not outrank the homepage.
 
 const body = urls
   .map(

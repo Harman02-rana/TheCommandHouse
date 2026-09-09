@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /search
 Disallow: /wishlist
+Disallow: /legal/
 
 Sitemap: https://thecommandhouse.in/sitemap.xml

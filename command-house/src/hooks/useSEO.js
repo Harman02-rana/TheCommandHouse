@@ -2,7 +2,7 @@ import { useEffect } from "react";
 
 const SITE_URL = "https://thecommandhouse.in";
 const SITE_NAME = "The Command House";
-const DEFAULT_IMAGE = "/hero-ncc-rdc.jpg";
+const DEFAULT_IMAGE = "/CH.jpeg";
 
 function upsertMeta(attr, key, content) {
   let tag = document.querySelector(`meta[${attr}="${key}"]`);
