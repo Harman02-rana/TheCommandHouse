@@ -5,6 +5,7 @@ import { categories } from "../data/products";
 import PlaceholderImage from "./PlaceholderImage";
 import WhatsAppIcon from "./WhatsAppIcon";
 import { waLink } from "./WhatsAppButton";
+import { useReveal } from "../hooks/useReveal";
 
 const AUTOPLAY_MS = 3000;
 const DESKTOP_VISIBLE = 4;
@@ -27,6 +28,7 @@ function buildSlides() {
 const slides = buildSlides();
 
 export default function ProductsCarousel() {
+  const { ref, visible } = useReveal();
   const viewportRef = useRef(null);
   const trackRef = useRef(null);
   const dragRef = useRef({ active: false, startX: 0, moved: false, pointerId: null });
@@ -187,7 +189,7 @@ export default function ProductsCarousel() {
   const transform = `translateX(calc(${-trackIndex * cardStep}px + ${dragOffset}px))`;
 
   return (
-    <section className="op-section" id="products">
+    <section ref={ref} className={`op-section reveal${visible ? " reveal-visible" : ""}`} id="products">
       <div className="op-header">
         <span className="op-eyebrow">The Command House Collection</span>
         <h2>Explore Our Products</h2>

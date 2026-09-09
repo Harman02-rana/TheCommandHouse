@@ -2,10 +2,12 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { deals } from "../data/deals";
 import PlaceholderImage from "./PlaceholderImage";
 import StoryModal from "./StoryModal";
+import { useReveal } from "../hooks/useReveal";
 
 const CARD_GAP = 24;
 
 export default function DealsCarousel() {
+  const { ref, visible } = useReveal();
   const trackRef = useRef(null);
   const dragRef = useRef({ dragging: false, startX: 0, scrollStart: 0, moved: false, pointerId: null });
   const [active, setActive] = useState(0);
@@ -82,7 +84,7 @@ export default function DealsCarousel() {
   };
 
   return (
-    <section className="deals-section">
+    <section ref={ref} className={`deals-section reveal${visible ? " reveal-visible" : ""}`}>
       <div className="deals-header">
         <span className="deals-eyebrow">Trusted By</span>
         <h2>Institutions &amp; Organisations</h2>
